@@ -442,6 +442,11 @@ html.cc #cur,html.cc #curR{opacity:1}
 #curR[data-m=bajar] span{opacity:1;font-size:16px}
 html.cc #curR[data-m=goo],html.cc #cur.goo{opacity:0}
 
+.tel{height:min(76svh,864px);aspect-ratio:410/864;max-width:100%;border-radius:46px;padding:10px;background:#1C1C1F;box-shadow:0 0 0 1px var(--ln),0 30px 80px rgba(0,0,0,.6)}
+.tel iframe{width:100%;height:100%;border:0;border-radius:36px;background:#fff;display:block}
+.eje-fig .lienzo:has(.tel){min-height:0}
+.ej .mini .appif{position:absolute;top:6px;left:50%;width:390px;height:844px;margin-left:-195px;transform:scale(.26);transform-origin:top center;border:0;border-radius:40px;pointer-events:none;background:#fff}
+
 .aparece{opacity:0;transform:translateY(18px);transition:opacity .8s,transform .8s}
 .aparece.ok{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){
@@ -598,22 +603,24 @@ html.cc #curR[data-m=goo],html.cc #cur.goo{opacity:0}
 <section class="band" id="totem" aria-labelledby="totem-titulo"><div class="wrap">
   <div class="totem-grid">
     <div>
+      <p class="mono" style="margin-bottom:16px">Tótem · hito de inicio y fin del tramo</p>
       <h2 id="totem-titulo">Acá empieza KOVA</h2>
-      <p>En la esquina, el tótem marca el inicio del recorrido. El calado atraviesa las placas y cambia de lectura a medida que te acercás o lo rodeás.</p>
+      <p>Marca el principio y el final del tramo: uno en cada extremo de Lavalle, entre San Martín y Maipú. Es la palabra «kova» girada, con la k apoyada en el piso, hecha con diez láminas de chapa separadas por una luz de 12 mm.</p>
       <dl class="totem-datos">
-        <div><dt>Altura</dt><dd>2,40 m</dd></div>
-        <div><dt>Conjunto</dt><dd>10 placas caladas de acero galvanizado</dd></div>
-        <div><dt>Acabado</dt><dd>Celeste KOVA · pintura poliéster en polvo para exterior</dd></div>
-        <div><dt>Unión</dt><dd>Separadores y espárragos de acero inoxidable</dd></div>
+        <div><dt>Altura</dt><dd>160 cm · más bajo que una persona: la palabra queda a la altura de la vista</dd></div>
+        <div><dt>Medidas</dt><dd>43,5 cm de ancho · 17,2 cm de espesor · ocupa 44 × 19 cm de vereda</dd></div>
+        <div><dt>Conjunto</dt><dd>10 láminas de chapa de acero de 6,35 mm cortadas a láser, unidas por un lomo de 4 cm</dd></div>
+        <div><dt>Unión</dt><dd>18 espárragos M12 y bujes de inox: se desarma lámina por lámina para reparar o repintar</dd></div>
+        <div><dt>Acabado</dt><dd>Celeste #9DD1F2 · pintura en polvo para exterior</dd></div>
+        <div><dt>Cantidad</dt><dd>2 · inicio y fin del tramo</dd></div>
       </dl>
-      <figure class="totem-contexto"><a href="img/totem_en_esquina.jpg"><img src="img/totem_en_esquina.jpg" alt="Tótem al inicio del recorrido junto a una figura de 1,70 m" loading="lazy" width="1580" height="1070"></a><figcaption>Implantación ilustrativa · figura de referencia de 1,70 m</figcaption></figure>
     </div>
-    <figure><a href="img/render_totem.jpg"><img src="img/render_totem.jpg" alt="Vista en tres cuartos del tótem celeste con diez placas caladas" loading="lazy" width="1150" height="1500"></a></figure>
+    <figure><button type="button" class="sang-zoom" data-lb="img/render_totem_160.jpg" data-t="Tótem KOVA · render" data-cursor="ver" style="background:#fff;padding:24px"><img src="img/render_totem_160.jpg" alt="Render del tótem celeste: la palabra kova girada, con la k apoyada en el piso" style="max-height:620px;width:auto;margin:0 auto"></button><figcaption>Render · ficha técnica del 2 de diciembre</figcaption></figure>
   </div>
   <div class="totem-vistas">
-    <figure><a href="img/totem_frente.jpg"><img src="img/totem_frente.jpg" alt="Vista frontal del calado" loading="lazy" width="960" height="1300"></a><figcaption>Frente</figcaption></figure>
-    <figure><a href="img/totem_lateral.jpg"><img src="img/totem_lateral.jpg" alt="Vista lateral de las diez placas y sus separadores" loading="lazy" width="960" height="1300"></a><figcaption>Perfil</figcaption></figure>
-    <figure><a href="img/totem_detalle.jpg"><img src="img/totem_detalle.jpg" alt="Detalle de los cantos del calado y las uniones entre placas" loading="lazy" width="1200" height="950"></a><figcaption>Calado y uniones</figcaption></figure>
+    <figure><button type="button" class="sang-zoom" data-lb="img/totem_componentes.jpg" data-t="Tótem · componentes y anclaje" data-cursor="ver"><img src="img/totem_componentes.jpg" alt="Dibujo del tótem con sus láminas, la placa base y el dado de hormigón" loading="lazy"></button><figcaption>Componentes y anclaje</figcaption></figure>
+    <figure><button type="button" class="sang-zoom" data-lb="img/ficha_totem_1.jpg" data-t="Tótem · ficha 1/2 · pieza" data-cursor="ver"><img src="img/ficha_totem_1.jpg" alt="Ficha técnica 1/2 del tótem" loading="lazy"></button><figcaption>Ficha 1/2 · pieza</figcaption></figure>
+    <figure><button type="button" class="sang-zoom" data-lb="img/ficha_totem_2.jpg" data-t="Tótem · ficha 2/2 · explotada" data-cursor="ver"><img src="img/ficha_totem_2.jpg" alt="Ficha técnica 2/2 del tótem" loading="lazy"></button><figcaption>Ficha 2/2 · explotada y montaje</figcaption></figure>
   </div>
 </div></section>
 
@@ -899,27 +906,27 @@ const EJES=[
    cuerpo:[['105 cm','QR de 8 × 8 cm: se escanea de pie o desde una silla de ruedas.'],['116 cm','LED verde: indica que hay un Comodín disponible.'],['15 cm','El cuerpo despega del piso sobre seis patas en Y.'],['20','Compartimentos en todo el perímetro: se accede desde cualquier lado.']],
    partes:[['cuerpo','Cuerpo','Bandeja de chapa de 3 mm con drenaje, fondo curvo y separadores que forman los compartimentos.'],['puerta','Puertas','Doble chapa calada de 2 mm con bisagra piano de acero inoxidable. El calado superior hace de manija.'],['qr','QR, numeración y LED','La placa identifica cada locker. El LED verde indica que hay un Comodín disponible.'],['cerradura','Cerradura y luz interior','La cerradura electromecánica libera la puerta al escanear con la app. Una tira LED ilumina el interior al abrir.'],['base','Apoyos','Seis patas en Y elevan el cuerpo 15 cm.']],
    uso:[['Identificá y escaneá','Buscá el LED verde y escaneá el QR del locker desde la app.'],['Abrí el locker','Una vez liberada la cerradura, tirá del calado superior para abrir la puerta.'],['Retirá el Comodín','Sacalo plegado por la manija y cerrá la puerta. Abrilo donde te quieras sentar.'],['Devolvelo plegado','Abrí un compartimento libre desde la app, deslizalo de pie hacia el interior y cerrá la puerta.']],
-   reg:[['Terminación bordó','img/color_sanguchito.jpg'],['Detalle de los apoyos','img/sanguchito_detalle_base.jpg'],['Despiece parcial','img/sanguchito_despiece.jpg']],
+   reg:[['Terminación','img/color_sanguchito.jpg'],['Detalle de los apoyos','img/sanguchito_detalle_base.jpg'],['Despiece parcial','img/sanguchito_despiece.jpg'],['Ficha 1/2 · pieza','img/ficha_sanguchito_1.jpg'],['Ficha 2/2 · explotada','img/ficha_sanguchito_2.jpg']],
    con:['comodin','picada','app']},
   {id:'app',nom:'App',sub:'La capa digital del sistema',lema:'Pedís, armás, devolvés.',
-   meta:[['Pausa','Reconocer y elegir dónde estar'],['Para quién','Quien busca dónde quedarse'],['Alcance','4 pantallas · QR · sin cuentas ni pagos'],['Terminación','Identidad Kova · por aplicar'],['Estado','Prototipo de prueba · por terminar']],
-   desc:['Muestra qué hay libre cerca, reserva un locker y lo abre con el QR de la puerta. El LED verde de cada pieza confirma lo que dice la pantalla.',
-         'Es simple, como las apps de movilidad compartida: cuatro pantallas y nada más. Cuentas, pagos y notificaciones quedan fuera de alcance.'],
-   datos:[['4','pantallas'],['1','QR por locker'],['0','cuentas'],['0','pagos']],
-   cuerpo:[['1 vista','Para ver qué piezas y qué Comodín están libres cerca.'],['QR','En cada puerta: se escanea y se abre.'],['LED','Verde en la pieza: confirma lo que muestra la app.'],['0','Cuentas, pagos o notificaciones: fuera de alcance.']],
-   partes:[['p0','Cerca tuyo','Mapa de los puntos Kova y de los Comodín disponibles.'],
-           ['p1','Reservar','Elección de un locker libre.'],
-           ['p2','Desbloquear','Escaneo del QR en la puerta del locker.'],
-           ['p3','En uso · devolver','Tiempo de uso, pasos para devolver y locker libre más cerca.']],
-   uso:[['Mirás qué hay','Qué piezas y qué Comodín están libres cerca.'],['Abrís el locker','Con el QR de la puerta.'],['Devolvés','Y el lugar se libera para otra persona.']],
-   reg:[['Pantallas','img/app_pantallas.jpg'],['Escaneo y uso','img/uso_app.jpg'],['Prototipo navegable','por terminar'],['Identidad en la app','por aplicar']],
+   meta:[['Pausa','Reconocer y elegir dónde estar'],['Para quién','Quien busca dónde quedarse'],['Alcance','Mapa · QR · devolución con foto · historial'],['Terminación','Identidad Kova'],['Estado','Prototipo navegable · probalo acá']],
+   desc:['Muestra en un mapa las estaciones con Comodín libre, desbloquea el locker con el QR de la puerta y acompaña la devolución: elegís dónde dejarlo, lo colocás y sacás una foto para verificar que quedó en su lugar.',
+         'Es simple, como las apps de movilidad compartida. Si algo sale mal, se reporta desde la misma app y el uso queda en revisión. Guarda el historial de usos y el tiempo total.'],
+   datos:[['1','mapa de estaciones'],['QR','para desbloquear'],['1 foto','para devolver'],['0','pagos']],
+   cuerpo:[['Mapa','El Comodín más cerca y las estaciones con lugar para devolverlo.'],['QR','Se escanea en la puerta del locker; también hay un código para ingresar a mano.'],['Foto','Confirma que el Comodín quedó en su lugar.'],['Reporte','Si hay un problema, el uso pasa a revisión del equipo de Kova.']],
+   partes:[['p0','Mapa','Comodín más cerca y estaciones de Sanguchito con lugar libre.'],
+           ['p1','Desbloquear','Escaneo del QR del locker o código manual; la puerta se abre.'],
+           ['p2','Devolver','Elegís la estación, colocás el Comodín y mandás una foto de verificación.'],
+           ['p3','Historial y ayuda','Usos, tiempo total, reporte de problemas y configuración.']],
+   uso:[['Encontrás un Comodín','En el mapa, la estación más cercana con uno libre.'],['Lo desbloqueás','Escaneás el QR del locker y se abre la puerta.'],['Lo devolvés','Elegís estación, lo colocás y sacás una foto.']],
+   reg:[['App en pantalla completa','app/KOVA_App.html']],
    con:['comodin','sanguchito']}
 ];
 const NUM=i=>String(i+1).padStart(2,'0')+' / '+String(EJES.length).padStart(2,'0');
 const COL=id=>`var(--c-${id})`;
 const visual=(e,mini)=> e.id==='app'
-  ? (mini ? `<img class="appmini" src="img/app_pantallas.jpg" alt="" loading="lazy"><img class="rd" src="img/app_pantallas.jpg" alt="" loading="lazy">`
-          : `<div class="appfig" id="appFig"><img src="img/app_pantallas.jpg" alt="Las cuatro pantallas de la app: Cerca tuyo, Reservar, Desbloquear y En uso o devolver."><i class="pant" data-p="p0" style="left:6.3%"></i><i class="pant" data-p="p1" style="left:29.1%"></i><i class="pant" data-p="p2" style="left:51.9%"></i><i class="pant" data-p="p3" style="left:74.7%"></i></div>`)
+  ? (mini ? `<iframe class="appif" src="app/KOVA_App.html" loading="lazy" tabindex="-1" aria-hidden="true" title="Vista previa de la app"></iframe>`
+          : `<div class="tel"><iframe src="app/KOVA_App.html" title="Prototipo navegable de la app de Kova"></iframe></div>`)
   : e.id==='sanguchito' ? (mini
       ? '<img class="sang-mini" src="img/color_sanguchito.jpg" alt="Sanguchito alrededor de la maceta"><img class="rd" src="img/render_sanguchito.jpg" alt="" loading="lazy">'
       : '<img class="sang-main" src="img/sanguchito_02_locker_abierto.jpg" alt="Puerta abierta y Comodín guardado de pie">')
@@ -993,7 +1000,7 @@ function pintarEje(e){
     <div><span class="tag"><i></i>${e.meta[0][1]}</span><h1>${e.nom}</h1><p class="fr">${e.sub}</p>${e.lema?`<p class="lema">«${e.lema}»</p>`:''}</div>
     <dl class="meta">${e.meta.map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>
   </div>
-  <figure class="eje-render aparece">${e.id==='app'?`<img src="img/app_pantallas.jpg" alt="Pantallas de la app de Kova">`:`<img src="img/render_${e.id}.jpg" alt="Render de ${e.nom}">`}<figcaption class="pie">${e.id==='app'?'Propuesta de interfaz':'Render · ficha técnica 2026'}</figcaption></figure>
+  ${e.id==='app'?'':`<figure class="eje-render aparece"><img src="img/render_${e.id}.jpg" alt="Render de ${e.nom}"><figcaption class="pie">Render · ficha técnica 2026</figcaption></figure>`}
   ${e.id==='sanguchito'?`
   <section class="eje-reg sang-escena"><h2>Sanguchito en la peatonal</h2><div class="sang-vistas">
     <figure>${sangImg('sanguchito_en_uso','Escaneo del QR en la peatonal')}<figcaption>Escaneo del QR · visualización de uso propuesto</figcaption></figure>
@@ -1023,7 +1030,7 @@ function pintarEje(e){
     </section>
   `:''}
   <section class="eje-fig">
-    <div class="lienzo" id="lienzo">${visual(e,false)}<span class="pie">${e.id==='app'?'Las cuatro pantallas':e.id==='sanguchito'?'Vista del locker abierto':'Vista frontal · esquema según ficha · cotas en cm'}</span></div>
+    <div class="lienzo" id="lienzo">${visual(e,false)}<span class="pie">${e.id==='app'?'Prototipo navegable · tocá y recorrela':e.id==='sanguchito'?'Vista del locker abierto':'Vista frontal · esquema según ficha · cotas en cm'}</span></div>
     <div class="partes"><p class="mono">Partes · tocá para ver</p>${e.partes.map(([k,t,d])=>`<button type="button" data-k="${k}" aria-expanded="false"><b>${t}</b><span>${d}</span></button>`).join('')}</div>
   </section>
   <section class="eje-desc"><h2 class="aparece">Qué es</h2><div class="txt aparece">${e.desc.map(p=>`<p>${p}</p>`).join('')}</div></section>
@@ -1062,7 +1069,7 @@ function pintarEje(e){
     ${PICADA_VISTAS.map(([f,t])=>`<figure>${sangImg(f,t)}<figcaption>${t} · vista ortográfica</figcaption></figure>`).join('')}
     </div></section>
   `:''}
-  <section class="eje-reg"><h2 class="aparece">${['sanguchito','cafecito','comodin','sobremesa','picada'].includes(e.id)?'Terminación y componentes':'Registro'}</h2><div class="registro">${e.reg.map(([t,v])=>`<figure class="aparece">${img(v)?`<div class="r" role="button" tabindex="0" data-lb="${v}" data-t="${e.nom} · ${t}" data-cursor="ver"><img src="${v}" alt="${t} de ${e.nom}" loading="lazy"></div>`:`<div class="r vacio">${v}</div>`}<figcaption><span>${t}</span><span class="mono">${img(v)?'ver':'pendiente'}</span></figcaption></figure>`).join('')}</div></section>
+  <section class="eje-reg"><h2 class="aparece">${['sanguchito','cafecito','comodin','sobremesa','picada'].includes(e.id)?'Terminación y componentes':'Registro'}</h2><div class="registro">${e.reg.map(([t,v])=>`<figure class="aparece">${v.endsWith('.html')?`<a class="r" href="${v}" target="_blank" rel="noopener" data-cursor="ver" style="text-decoration:none;font:500 15px/1.4 var(--sans);color:var(--bg);background:var(--acc)">Abrir la app →</a>`:img(v)?`<div class="r" role="button" tabindex="0" data-lb="${v}" data-t="${e.nom} · ${t}" data-cursor="ver"><img src="${v}" alt="${t} de ${e.nom}" loading="lazy"></div>`:`<div class="r vacio">${v}</div>`}<figcaption><span>${t}</span><span class="mono">${img(v)?'ver':'pendiente'}</span></figcaption></figure>`).join('')}</div></section>
   <section class="eje-con"><span class="mono">Funciona con</span>${e.con.map(id=>{const o=EJES.find(x=>x.id===id);return `<a href="#${id}"><i style="background:${COL(id)}"></i>${o.nom}</a>`}).join('')}</section>
   <nav class="eje-nav" aria-label="Otros ejes"><a href="#${prev.id}"><span>← Anterior</span><b>${prev.nom}</b></a><a href="#${next.id}"><span>Siguiente →</span><b>${next.nom}</b></a></nav>`;
   const fig=e.id==='app' ? $('#appFig') : vista.querySelector('#lienzo>svg');
@@ -1099,6 +1106,7 @@ const lb=$('#lb'), lbI=$('#lbI');
 function abrirLb(src,t){ lbI.src=src; lbI.alt=t; $('#lbT').textContent=t; lb.classList.add('ver'); $('#lbX').focus(); }
 function cerrarLb(){ lb.classList.remove('ver'); }
 vista.addEventListener('click',e=>{ const r=e.target.closest('[data-lb]'); if(r) abrirLb(r.dataset.lb,r.dataset.t); });
+$('#totem').addEventListener('click',e=>{ const r=e.target.closest('[data-lb]'); if(r) abrirLb(r.dataset.lb,r.dataset.t); });
 vista.addEventListener('keydown',e=>{ const r=e.target.closest('[data-lb]'); if(r&&(e.key==='Enter'||e.key===' ')){ e.preventDefault(); abrirLb(r.dataset.lb,r.dataset.t); } });
 $('#lbX').addEventListener('click',cerrarLb);
 lb.addEventListener('click',e=>{ if(e.target===lb||e.target.classList.contains('lb-in')) cerrarLb(); });
