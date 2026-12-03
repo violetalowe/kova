@@ -1,0 +1,1510 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kova · Lavalle al mediodía</title>
+<link rel="icon" href="img/iso0.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:opsz,wght@14..32,300..700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: presentación de proyecto urbano ante un inversor; sobria, precisa, rioplatense.
+   IDEA: la bitácora de Kova en negro: rótulos de campo (lugar · hora) y planos en línea.
+   PICTURE: corte-vista de Lavalle dibujado; cada eje del sistema con su propia página y su propio dibujo.
+   COLOUR and TYPE: negro y crudo de base; amarillo como acento; bordó como campo de color; cada pieza con su terminación real (celeste, bordó, madera). Inter liviana grande + IBM Plex Mono, como la bitácora.
+   LAYOUT: hero a pantalla completa, manifiesto que se enciende al bajar, cifras grandes, índice de cinco ejes con igual peso. */
+:root{
+  color-scheme:dark;
+  --bg:#0B0B0C;--bg2:#141416;--bg3:#1C1C1F;--ln:#2C2C30;--tx:#E9E6DF;--tx2:#9A978F;--tx3:#6B6962;
+  --acc:#FFCE06;--amarillo:#FFCE06;--celeste:#9DD0F0;--bordo:#6B0D0E;--bordo2:#8E1A12;--madera:#9A6B47;--verde:#81B843;
+  --c-sobremesa:#9DD0F0;--c-picada:#A3241A;--c-cafecito:#FFCE06;--c-comodin:#FFCE06;--c-sanguchito:#A3241A;--c-app:#E9E6DF;--c-totem:#9DD0F0;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  --sans:"Inter",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+  --pad:max(4vw,18px);--hdr:58px;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:var(--hdr)}
+body{margin:0;background:var(--bg);color:var(--tx);font:16.5px/1.55 var(--sans);font-optical-sizing:auto;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3,h4{margin:0;font-weight:400;letter-spacing:-.04em;line-height:1;text-wrap:balance}
+p{margin:0}
+[hidden]{display:none!important}
+.mono{font:500 12.5px/1.35 var(--mono);letter-spacing:.01em;color:var(--tx2)}
+.band{padding:clamp(64px,9vw,140px) var(--pad)}
+.wrap{max-width:1360px;margin:0 auto}
+.rule{border-top:1px solid var(--ln)}
+.fuente{font:400 12px/1.5 var(--mono);color:var(--tx3)}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.btn{display:inline-flex;align-items:center;gap:.6em;min-height:46px;padding:0 20px;border-radius:999px;border:1px solid var(--ln);background:none;color:var(--tx);font:500 15px/1 var(--sans);text-decoration:none;cursor:pointer;transition:background .25s,color .25s,border-color .25s}
+.btn:hover{background:var(--tx);color:var(--bg);border-color:var(--tx)}
+.sec-h{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.2fr);gap:20px 4vw;align-items:end;margin-bottom:clamp(36px,5vw,72px)}
+.sec-h h2{font-size:clamp(40px,6vw,96px);font-weight:300;letter-spacing:-.055em;line-height:.95}
+.sec-h p.intro{font-size:clamp(17px,1.4vw,20px);color:var(--tx2);max-width:52ch;margin-top:18px}
+@media(max-width:860px){.sec-h{grid-template-columns:1fr}}
+
+/* header */
+#hdr{position:fixed;inset:0 0 auto;height:var(--hdr);z-index:50;display:flex;align-items:center;gap:24px;padding:0 var(--pad);background:rgba(11,11,12,.82);backdrop-filter:blur(12px);border-bottom:1px solid var(--ln)}
+#hdr .logo{display:flex;align-items:center;color:var(--tx)}
+#hdr .logo svg{height:22px;width:auto}
+#hdr nav{display:flex;gap:2px;margin-left:auto;font-size:14px}
+#hdr nav a{text-decoration:none;color:var(--tx2);padding:8px 12px;border-radius:99px;transition:color .2s,background .2s}
+#hdr nav a:hover{color:var(--tx)}
+#hdr nav a.act{color:var(--bg);background:var(--tx)}
+#hdr .est{font:500 12px/1 var(--mono);color:var(--tx2);padding-left:16px;border-left:1px solid var(--ln)}
+.progreso{position:absolute;left:0;right:0;bottom:-1px;height:2px}
+.progreso i{display:block;height:100%;width:0;background:var(--acc)}
+@media(max-width:980px){#hdr nav{display:none}#hdr .est{margin-left:auto}}
+
+/* hero */
+#inicio{min-height:100svh;display:grid;grid-template-rows:1fr auto auto auto;padding:calc(var(--hdr) + 28px) var(--pad) 28px;gap:24px;position:relative}
+.tags{display:flex;justify-content:space-between;gap:12px;font:500 13px/1 var(--mono);color:var(--tx2);align-self:center}
+#inicio{overflow:hidden}
+.hero-lg{width:100%;color:var(--tx);position:relative;z-index:1}
+.hero-lg svg{width:100%;height:auto;display:block;opacity:0}
+.hero-lg.nitido svg{opacity:1}
+#dots{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}
+.hero-lg svg{-webkit-mask-image:radial-gradient(circle var(--mr,0px) at var(--mx,-999px) var(--my,-999px),transparent 55%,#000 100%);mask-image:radial-gradient(circle var(--mr,0px) at var(--mx,-999px) var(--my,-999px),transparent 55%,#000 100%)}
+.lema-hero{display:flex;justify-content:space-between;align-items:baseline;gap:20px;margin-top:-4px}
+.lema-hero b{font-size:clamp(24px,2.8vw,44px);font-weight:300;letter-spacing:-.035em;color:var(--acc)}
+.lema-hero span{font:500 12.5px/1 var(--mono);color:var(--tx2)}
+.hero-pie{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) auto;gap:20px 4vw;align-items:end;border-top:1px solid var(--ln);padding-top:18px}
+.hero-pie h1{font-size:clamp(24px,2.6vw,40px);font-weight:300;letter-spacing:-.035em;line-height:1.08}
+.hero-pie dl{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;margin:0;font-size:14.5px}
+.hero-pie dt{font:500 12px/1.5 var(--mono);color:var(--tx3)}
+.hero-pie dd{margin:0;color:var(--tx)}
+.bajar{font:500 12.5px/1 var(--mono);color:var(--tx2);white-space:nowrap}
+@media(max-width:860px){.hero-pie{grid-template-columns:1fr}.tags{font-size:11.5px}}
+
+/* manifiesto */
+#manifiesto{height:240svh;position:relative}
+.man-pin{position:sticky;top:0;height:100svh;display:grid;align-content:center;padding:var(--hdr) var(--pad) 0}
+.man-pin .mono{margin-bottom:28px}
+.man-t{font-size:clamp(30px,4.6vw,74px);font-weight:300;letter-spacing:-.045em;line-height:1.06;max-width:22ch}
+.man-t .w{opacity:.14;transition:opacity .3s,color .3s}
+.man-t .w.on{opacity:1}
+.man-t .w.r.on{color:var(--acc)}
+
+/* cifras */
+.cifras{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0}
+.cifra{border-top:1px solid var(--ln);padding:16px 24px 0 0;display:grid;gap:10px;align-content:start}
+.cifra .mono{color:var(--tx2)}
+.cifra b{font-size:clamp(54px,7.4vw,124px);font-weight:300;letter-spacing:-.065em;line-height:.9;font-variant-numeric:tabular-nums;white-space:nowrap}
+.cifra span{font-size:15.5px;color:var(--tx2);max-width:28ch}
+.cifra i{font:400 11.5px/1.4 var(--mono);font-style:normal;color:var(--tx3)}
+@media(max-width:900px){.cifras{grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 0}}
+
+/* contexto: mapa */
+#contexto{height:300svh;position:relative}
+.donde-pin{position:sticky;top:var(--hdr);height:calc(100svh - var(--hdr));display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:4vw;align-items:center;padding:0 0 0 var(--pad)}
+.donde-txt{display:grid;gap:14px;align-content:center}
+.donde-txt .dt{grid-area:2/1;opacity:0;transform:translateY(14px);transition:opacity .5s,transform .5s;pointer-events:none}
+.donde-txt .dt.on{opacity:1;transform:none}
+.donde-txt h2{font-size:clamp(40px,5vw,84px);font-weight:300;letter-spacing:-.055em;margin-bottom:.3em}
+.donde-txt p{font-size:clamp(17px,1.35vw,20px);color:var(--tx2);max-width:36ch}
+.dpasos{grid-row:3;display:flex;gap:8px;margin-top:10px}
+.dpasos i{width:34px;height:2px;background:var(--ln);transition:background .3s}
+.dpasos i.on{background:var(--acc)}
+.donde-txt .fuente{grid-row:4}
+.donde-map{height:100%;border-left:1px solid var(--ln);overflow:hidden}
+#mapa{width:100%;height:100%;display:block}
+#mapa .ca{stroke:#26262A;stroke-width:1;fill:none;vector-effect:non-scaling-stroke}
+#mapa .av{stroke:#4A4A50;stroke-width:2.2;fill:none;vector-effect:non-scaling-stroke}
+#mapa .peat{stroke:#232327;stroke-width:14;fill:none;stroke-linecap:round}
+#mapa .zona{fill:none;stroke:var(--tx2);stroke-width:1;stroke-dasharray:6 5;vector-effect:non-scaling-stroke}
+#mapa .verde{fill:#1E2A16}
+#mapa .tramo{stroke:var(--acc);stroke-width:12;stroke-linecap:round;fill:none;stroke-dasharray:1;stroke-dashoffset:1}
+#mapa text{font-family:var(--mono);fill:var(--tx2)}
+#mapa .la{font-size:15px;fill:var(--tx);font-weight:500}
+#mapa .lc{font-size:8px;opacity:0;transition:opacity .4s}
+#mapa.cerca .lc{opacity:1}
+#mapa .lugar text{font-size:15px;fill:var(--verde)}
+#mapa .lugar .rio{fill:var(--celeste);font-size:13px}
+#mapa .tlbl circle{fill:var(--bg);stroke:var(--tx);stroke-width:2.5}
+#mapa .tlbl text{font-family:var(--sans);font-size:10px;font-weight:650;fill:var(--acc)}
+@media(max-width:800px){.donde-pin{grid-template-columns:1fr;grid-template-rows:50% 50%;padding:0;gap:0}.donde-map{grid-row:1;border:0;border-bottom:1px solid var(--ln)}.donde-txt{grid-row:2;padding:18px var(--pad);align-content:start}.donde-txt h2{font-size:36px}}
+
+/* hoy */
+.tramite{display:flex;flex-wrap:wrap;align-items:center;gap:10px clamp(10px,1.6vw,22px);font-size:clamp(28px,4.4vw,70px);font-weight:300;letter-spacing:-.05em;line-height:1}
+.tramite span{color:var(--tx3);transition:color .4s}
+.tramite span.on{color:var(--tx)}
+.tramite span.mal.on{color:var(--acc)}
+.tramite em{font-style:normal;color:var(--tx3);font-size:.5em}
+.expande{margin:clamp(48px,7vw,110px) 0 0;position:relative}
+.expande .marco{overflow:hidden;clip-path:inset(0 14% round 6px);height:min(86svh,820px)}
+.expande img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.05) brightness(.85)}
+.expande figcaption{display:flex;justify-content:space-between;gap:16px;margin-top:12px;padding:0 var(--pad);font-size:14px;color:var(--tx2)}
+.encuesta{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.2fr);gap:30px 5vw;align-items:center;margin-top:clamp(64px,8vw,120px)}
+.encuesta .pre{font-size:clamp(20px,1.9vw,26px);letter-spacing:-.02em;font-weight:300;max-width:30ch;margin-bottom:22px}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:30px}
+.tabs button{appearance:none;cursor:pointer;min-height:40px;padding:0 15px;border-radius:99px;border:1px solid var(--ln);background:none;color:var(--tx2);font:500 14px/1 var(--sans);transition:background .2s,color .2s,border-color .2s}
+.tabs button[aria-selected=true]{background:var(--tx);color:var(--bg);border-color:var(--tx)}
+.enc-num{font-size:clamp(100px,15vw,230px);font-weight:300;letter-spacing:-.07em;line-height:.8;color:var(--acc);font-variant-numeric:tabular-nums}
+.enc-txt{font-size:clamp(22px,2.4vw,34px);font-weight:300;letter-spacing:-.03em;line-height:1.1;margin-top:16px;min-height:2.3em}
+.gente36{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:10px 8px}
+.gente36 svg{width:100%;height:auto;color:#2E2E33;transition:color .25s,transform .25s;transition-delay:var(--d,0s)}
+.gente36 svg.si{color:var(--acc);transform:translateY(-4px)}
+.gente36 .ley{grid-column:1/-1;display:flex;gap:18px;font:500 12px/1 var(--mono);color:var(--tx2);margin-top:12px}
+.gente36 .ley i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px}
+@media(max-width:860px){.encuesta{grid-template-columns:1fr}.gente36{grid-template-columns:repeat(9,minmax(0,1fr))}}
+.campo-h{display:flex;justify-content:space-between;align-items:end;gap:20px;margin:clamp(64px,8vw,120px) 0 20px}
+.campo-h h3{font-size:clamp(28px,3.2vw,48px);font-weight:300}
+.campo-h p{font:500 12.5px/1.4 var(--mono);color:var(--tx2);text-align:right}
+.campo{display:grid;grid-auto-flow:column;grid-auto-columns:clamp(290px,38vw,600px);gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 0 24px;scrollbar-width:none;cursor:grab;-webkit-user-select:none;user-select:none}
+.campo::-webkit-scrollbar{display:none}
+.campo.arrastrando{cursor:grabbing;scroll-snap-type:none}
+.campo figure{margin:0;scroll-snap-align:start}
+.campo .foto{position:relative;overflow:hidden;border-radius:4px;aspect-ratio:4/3;background:#222}
+.campo .foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;-webkit-user-drag:none}
+.campo .foto .bg{filter:grayscale(1) brightness(.8);transition:filter .5s,transform .8s}
+.campo .foto .rc{opacity:0;transform-origin:50% 80%;transition:opacity .45s,transform .6s cubic-bezier(.2,.8,.2,1.2),filter .45s}
+.campo figure.on .bg{filter:grayscale(1) brightness(.35);transform:scale(1.015)}
+.campo figure.on .rc{opacity:1;transform:scale(1.035);filter:drop-shadow(0 10px 18px rgba(0,0,0,.6))}
+.campo .tag{position:absolute;left:12px;top:12px;z-index:2;font:500 11.5px/1 var(--mono);background:var(--bg);color:var(--tx);padding:7px 9px;border-radius:3px}
+.campo figcaption{display:grid;gap:4px;margin-top:12px}
+.campo figcaption b{font-size:clamp(18px,1.6vw,22px);font-weight:500;letter-spacing:-.02em;transition:color .3s}
+.campo figure.on figcaption b{color:var(--acc)}
+.campo figcaption span{font-size:15px;color:var(--tx2)}
+.flechas{display:flex;gap:8px;justify-content:flex-end}
+.flechas button{appearance:none;width:46px;height:46px;border-radius:50%;border:1px solid var(--ln);background:none;color:var(--tx);font-size:18px;cursor:pointer;transition:background .2s,color .2s}
+.flechas button:hover{background:var(--tx);color:var(--bg)}
+@media(max-width:760px){.campo{grid-auto-columns:84%}.campo-h{display:block}.campo-h p{text-align:left;margin-top:8px}}
+
+/* propuesta: proceso */
+.proceso{border-bottom:1px solid var(--ln)}
+.linea-p{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.55fr);gap:12px 4vw;align-items:end;border-top:1px solid var(--ln);padding:18px 0 22px}
+.linea-p h3{font-size:clamp(48px,8.4vw,140px);font-weight:300;letter-spacing:-.06em;line-height:.9;padding-left:calc(var(--k)*9%);transform:translateX(-30px);opacity:0;transition:transform .9s cubic-bezier(.2,.7,.2,1),opacity .9s}
+.linea-p.ok h3{transform:none;opacity:1}
+.linea-p p{color:var(--tx2);font-size:16px;max-width:38ch}
+.linea-p p b{display:block;color:var(--tx);font:500 12.5px/1.6 var(--mono)}
+@media(max-width:760px){.linea-p{grid-template-columns:1fr}.linea-p h3{padding-left:0}}
+.dia-barra{display:grid;grid-template-columns:repeat(13,minmax(0,1fr));gap:3px;margin-top:clamp(56px,7vw,100px)}
+.tramo-d{grid-column:calc(var(--a) + 1)/calc(var(--b) + 1);background:var(--bg2);padding:14px 14px 16px;display:grid;gap:4px;border-top:2px solid var(--ln)}
+.tramo-d b{font:500 12px/1 var(--mono);color:var(--tx2)}
+.tramo-d span{font-size:clamp(17px,1.6vw,24px);letter-spacing:-.03em}
+.tramo-d small{font-size:13.5px;color:var(--tx2)}
+.tramo-d.med{border-top-color:var(--acc);background:#1E1A0B}
+.tramo-d.med small{color:var(--acc)}
+@media(max-width:760px){.dia-barra{grid-template-columns:1fr}.tramo-d{grid-column:auto}}
+
+/* sistema: índice de ejes */
+.ejes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.ej{position:relative;display:grid;grid-template-rows:auto 230px auto 1fr auto;gap:14px;min-height:520px;padding:18px 18px 20px;background:var(--bg2);border-radius:6px;text-decoration:none;color:var(--tx);border-top:3px solid var(--c);transition:background .35s,transform .35s}
+.ej:hover,.ej:focus-visible{background:var(--bg3);transform:translateY(-4px)}
+.ej .num{display:flex;justify-content:space-between;font:500 12.5px/1 var(--mono);color:var(--tx2)}
+.ej .num i{width:10px;height:10px;border-radius:50%;background:var(--c)}
+.ej .mini{position:relative;display:grid;place-items:center;border-bottom:1px solid var(--ln);overflow:hidden;border-radius:3px}
+.ej .mini svg{width:100%;max-height:170px;transition:opacity .4s}
+.ej .mini .appmini{width:100%;height:170px;object-fit:cover;object-position:50% 18%;filter:grayscale(1) invert(1) brightness(.92);transition:opacity .4s}
+.ej .mini .rd{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fff;padding:14px;opacity:0;transform:scale(1.04);transition:opacity .45s,transform .6s cubic-bezier(.2,.7,.2,1)}
+.ej:hover .mini .rd,.ej:focus-visible .mini .rd{opacity:1;transform:none}
+.ej h3{font-size:clamp(30px,2.6vw,42px);font-weight:400;letter-spacing:-.05em}
+.ej .fr{font-size:16px;margin-top:6px}
+.ej .es{font-size:14px;color:var(--tx2);margin-top:10px}
+.ej .entrar{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--ln);padding-top:14px;font:500 13px/1 var(--mono);color:var(--tx2);transition:color .25s}
+.ej:hover .entrar{color:var(--c)}
+.ej .entrar span{font-size:20px;transition:transform .25s}
+.ej:hover .entrar span{transform:translateX(4px)}
+.ejes-nav{display:none;margin-top:14px}
+@media(max-width:1000px){.ejes{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:clamp(260px,62vw,360px);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:6px}.ejes::-webkit-scrollbar{display:none}.ej{scroll-snap-align:start}.ejes-nav{display:flex}}
+.ejes-pie{display:flex;justify-content:space-between;gap:20px;margin-top:22px;font:400 12.5px/1.5 var(--mono);color:var(--tx3)}
+
+/* piezas en vista (un solo dibujo para toda la página) */
+.kp .c{fill:none;stroke:var(--kl,var(--tx));stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke;transition:stroke .25s,stroke-width .25s}
+.kp .f{fill:var(--kf,var(--bg2));stroke:var(--kl,var(--tx));stroke-width:1.2;stroke-linejoin:round;vector-effect:non-scaling-stroke;transition:stroke .25s,fill .25s}
+.kp .t{fill:none;stroke:var(--kl,var(--tx));stroke-width:.8;vector-effect:non-scaling-stroke;opacity:.8}
+.kp .v{fill:#3E5B22;stroke:var(--verde);stroke-width:1;vector-effect:non-scaling-stroke}
+.kp-piso{stroke:var(--tx3);stroke-width:1;vector-effect:non-scaling-stroke;fill:none}
+.cota path{stroke:var(--tx2);stroke-width:1;fill:none;vector-effect:non-scaling-stroke}
+.cota text{font-family:var(--mono);fill:var(--tx2)}
+svg[data-on] .kp [data-p]{opacity:.28}
+svg[data-on] .kp [data-p].hl{opacity:1;stroke:var(--acc);stroke-width:3.2}
+svg[data-on] .kp .f[data-p].hl{fill:color-mix(in srgb,var(--acc) 22%,var(--bg))}
+
+/* la cuadra */
+#cuadra{position:relative;height:520vh}
+.sticky{position:sticky;top:var(--hdr);height:calc(100svh - var(--hdr));display:grid;grid-template-rows:auto minmax(0,1fr) auto;overflow:hidden}
+.esc-top{display:flex;align-items:end;justify-content:space-between;gap:16px;padding:16px var(--pad) 12px}
+.esc-top h2{font-size:clamp(26px,3vw,44px);font-weight:300}
+.esc-top p{font-size:14.5px;color:var(--tx2);margin-top:6px;max-width:62ch}
+.scene{position:relative;overflow:hidden;background:var(--bg)}
+.stage{position:absolute;left:0;top:0;transform-origin:50% 72%;transition:transform 1.4s cubic-bezier(.2,.7,.2,1)}
+.stage>*{position:absolute}
+.stage .base,.stage .pz,.stage .solado{inset:0;width:100%;height:100%}
+.tint{inset:0;pointer-events:none}
+.solado{clip-path:inset(0 100% 0 0);pointer-events:none}
+.pz{opacity:0;pointer-events:none}
+.luz{left:41.7%;top:63%;width:33.7%;height:30%;background:radial-gradient(closest-side,rgba(255,214,120,.55),rgba(255,214,120,0));mix-blend-mode:screen;opacity:0;transition:opacity .8s;pointer-events:none}
+canvas.gente{inset:0;width:100%;height:100%;pointer-events:none}
+.stage.silencio .tint,.stage.silencio canvas.gente{opacity:.15;transition:opacity .3s}
+#escenaSvg .fl{fill:none;stroke:#3A3A40;stroke-width:1;vector-effect:non-scaling-stroke}
+#escenaSvg .fl.fino{stroke:#26262B;stroke-width:.8}
+#escenaSvg .fa{stroke:#3A3A40;stroke-width:1;vector-effect:non-scaling-stroke}
+#escenaSvg text{font-family:var(--mono);fill:var(--tx3)}
+.rot{display:inline-flex;gap:.5em;align-items:center;font:500 12px/1 var(--mono);padding:7px 10px;border-radius:3px;background:rgba(11,11,12,.85);color:var(--tx);border:1px solid var(--ln)}
+.rot i{width:8px;height:8px;border-radius:50%;background:var(--tx3);display:inline-block}
+.rot.prop i{background:var(--acc)}
+.scene .rot.lbl{position:absolute;left:var(--pad);top:14px;z-index:3}
+.leyenda{position:absolute;right:var(--pad);top:14px;z-index:3;display:flex;gap:14px;font:500 12px/1 var(--mono);background:rgba(11,11,12,.85);border:1px solid var(--ln);padding:8px 11px;border-radius:3px}
+.leyenda i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.paso{position:absolute;left:var(--pad);top:64px;z-index:3;max-width:min(420px,calc(100% - 2*var(--pad)));background:rgba(20,20,22,.94);border:1px solid var(--ln);padding:18px 20px 20px;border-radius:4px}
+.paso .mono{margin-bottom:8px}
+.paso h3{font-size:clamp(22px,2vw,28px);margin-bottom:8px}
+.paso p{font-size:15px;color:var(--tx2)}
+.acciones{position:absolute;right:var(--pad);top:58px;z-index:4}
+.toggle{display:flex;background:var(--bg2);border:1px solid var(--ln);border-radius:999px;padding:4px}
+.toggle button{appearance:none;border:0;background:none;font:500 14px/1 var(--sans);min-height:38px;padding:0 15px;border-radius:999px;cursor:pointer;color:var(--tx2)}
+.toggle button[aria-pressed=true]{background:var(--tx);color:var(--bg)}
+.reloj{padding:10px var(--pad) 16px;border-top:1px solid var(--ln)}
+.horas{position:relative;height:58px;overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent)}
+.horas .tira{position:absolute;left:50%;top:0;display:flex;transition:transform .25s ease-out}
+.horas .tira span{width:var(--paso,150px);text-align:center;font-size:40px;font-weight:300;letter-spacing:-.05em;line-height:58px;color:#3A3A40;font-variant-numeric:tabular-nums;transition:color .25s}
+.horas .tira span.on{color:var(--tx)}
+.linea{position:relative;height:30px}
+.linea input{position:absolute;inset:0;width:100%;margin:0;opacity:0;cursor:grab;z-index:2}
+.linea .eje{position:absolute;left:0;right:0;top:14px;height:1px;background:var(--tx3)}
+.linea .franja{position:absolute;top:11px;height:7px;border-radius:4px}
+.linea .marca{position:absolute;top:5px;width:20px;height:20px;margin-left:-10px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 4px var(--bg);pointer-events:none}
+.linea input:focus-visible~.marca{box-shadow:0 0 0 4px var(--bg),0 0 0 6px var(--tx)}
+.puntos{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.puntos button{appearance:none;border:1px solid var(--ln);cursor:pointer;min-height:38px;padding:0 13px;border-radius:99px;font:500 14px/1 var(--sans);background:none;color:var(--tx)}
+.puntos button small{font:500 12px/1 var(--mono);color:var(--tx2);margin-left:6px}
+.puntos button.on{background:var(--tx);color:var(--bg)}
+.puntos button.on small{color:#55534d}
+.puntos .ayuda{margin-left:auto;align-self:center;font:400 12px/1.3 var(--mono);color:var(--tx3)}
+@media(max-width:700px){.horas{height:44px}.horas .tira span{font-size:30px;line-height:44px}.leyenda,.puntos .ayuda,.esc-top p{display:none}.sticky{grid-template-rows:auto auto minmax(0,1fr) auto}.scene{height:min(38svh,300px)}.paso{position:static;grid-row:3;max-width:none;border:0;border-top:1px solid var(--ln);border-radius:0;padding:12px var(--pad);min-height:120px;background:var(--bg)}.paso h3{font-size:20px}.paso p{font-size:14px}.reloj{grid-row:4}.acciones{right:10px;top:40px}.toggle button{min-height:34px;padding:0 11px;font-size:13px}.scene .rot.lbl{left:12px;top:10px;font-size:11px}}
+
+/* piloto */
+.piloto-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px 5vw;align-items:start}
+.plano{position:relative;border:1px solid var(--ln);border-radius:4px;padding:14px;background:var(--bg2)}
+.plano svg{width:100%;height:auto;display:block}
+.plano .cuadra{fill:none;stroke:var(--tx3);stroke-width:1.2}
+.plano .peat{fill:#222226}
+.plano .foto{position:absolute;right:16px;top:16px;width:min(55%,300px);background:var(--bg);border:1px solid var(--ln);border-radius:4px;padding:8px;opacity:0;transform:translateY(8px);pointer-events:none;transition:.3s}
+.plano .foto.ver{opacity:1;transform:none}
+.plano .foto img{aspect-ratio:16/10;object-fit:cover;width:100%;border-radius:2px;filter:grayscale(1)}
+.plano .foto p{font-size:13px;margin-top:7px;color:var(--tx2)}
+.pin{cursor:pointer}
+.pin circle.halo{animation:halo 2s ease-out infinite;transform-origin:300px 360px;transform-box:view-box}
+@keyframes halo{from{transform:scale(.6);opacity:.7}to{transform:scale(1.8);opacity:0}}
+.etapas div{display:grid;grid-template-columns:110px 1fr;gap:16px;padding:16px 0;border-top:1px solid var(--ln)}
+.etapas b{font-size:18px;font-weight:500}
+.etapas span{color:var(--tx2)}
+.observa{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0 22px}
+.observa div{background:var(--bg2);border-radius:4px;padding:14px 16px;display:grid;gap:4px}
+.observa b{font-size:16px;font-weight:500}
+.observa span{color:var(--tx2);font-size:14.5px}
+@media(max-width:860px){.piloto-grid,.observa{grid-template-columns:1fr}.etapas div{grid-template-columns:1fr;gap:4px}}
+
+/* cierre */
+#cierre h2{font-size:clamp(44px,7.4vw,124px);font-weight:300;letter-spacing:-.06em;line-height:.92;max-width:14ch}
+#cierre h2 span{color:var(--acc)}
+#cierre .mono,#cierre .aliados p{color:#E9C9C3}
+#cierre .aliados div{border-top-color:rgba(233,230,223,.3)}
+.aliados{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin:clamp(40px,5vw,72px) 0}
+.aliados div{border-top:1px solid var(--ln);padding:16px 24px 0 0}
+.aliados b{display:block;font-size:22px;font-weight:400;letter-spacing:-.03em;margin-bottom:8px}
+.aliados p{color:var(--tx2);font-size:15.5px}
+.cierre-lg{color:var(--tx);margin-top:clamp(48px,7vw,110px)}
+.cierre-lg svg{width:100%;height:auto}
+footer{padding:28px var(--pad) 40px;border-top:1px solid var(--ln);display:grid;grid-template-columns:1fr 1.4fr;gap:20px 40px}
+footer p{font-size:14px;color:var(--tx2)}
+@media(max-width:760px){.aliados{grid-template-columns:1fr;gap:20px}footer{grid-template-columns:1fr}}
+
+/* página de cada eje */
+#eje{padding-top:var(--hdr);--pc:var(--tx)}
+#eje.entra{animation:entraEje .8s cubic-bezier(.7,0,.2,1)}
+@keyframes entraEje{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0 0 0 0)}}
+.eje-top{display:flex;justify-content:space-between;align-items:center;padding:22px var(--pad);border-bottom:1px solid var(--ln)}
+.volver{text-decoration:none;font:500 13px/1 var(--mono);color:var(--tx2);transition:color .2s}
+.volver:hover{color:var(--tx)}
+.eje-hero{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:28px 5vw;align-items:end;padding:clamp(48px,7vw,110px) var(--pad) clamp(32px,4vw,56px)}
+.eje-hero>div:first-child{min-width:0}
+.eje-hero .tag{display:inline-flex;align-items:center;gap:8px;font:500 12.5px/1 var(--mono);color:var(--tx2);margin-bottom:22px}
+.eje-hero .tag i{width:10px;height:10px;border-radius:50%;background:var(--pc);box-shadow:0 0 0 1px var(--ln)}
+.eje-hero h1{font-size:clamp(64px,10.5vw,190px);overflow-wrap:anywhere;font-weight:300;letter-spacing:-.07em;line-height:.82}
+.eje-hero .fr{font-size:clamp(22px,2.4vw,34px);font-weight:300;letter-spacing:-.03em;margin-top:22px;color:var(--acc)}
+.eje-hero .lema{font:500 13px/1.4 var(--mono);color:var(--tx2);margin-top:12px}
+.meta{display:grid;margin:0}
+.meta div{display:grid;grid-template-columns:120px 1fr;gap:16px;padding:12px 0;border-top:1px solid var(--ln)}
+.meta dt{font:500 12px/1.5 var(--mono);color:var(--tx3)}
+.meta dd{margin:0;font-size:15.5px}
+.eje-fig{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:0;border-top:1px solid var(--ln);border-bottom:1px solid var(--ln)}
+.eje-fig .lienzo{display:grid;place-items:center;padding:clamp(24px,4vw,56px);min-height:min(66svh,620px);border-right:1px solid var(--ln);position:relative}
+.eje-fig .lienzo>svg{width:100%;max-height:56svh}
+.eje-fig .lienzo .pie{position:absolute;left:18px;bottom:14px;font:400 12px/1 var(--mono);color:var(--tx3)}
+.partes{display:grid;align-content:start}
+.partes .mono{padding:18px 22px;border-bottom:1px solid var(--ln)}
+.partes button{appearance:none;text-align:left;background:none;border:0;border-bottom:1px solid var(--ln);color:var(--tx);padding:18px 22px;cursor:pointer;display:grid;gap:6px;transition:background .2s}
+.partes button b{display:flex;justify-content:space-between;font-size:19px;font-weight:400;letter-spacing:-.02em}
+.partes button b::after{content:"+";color:var(--tx3);transition:transform .25s}
+.partes button span{font-size:14.5px;color:var(--tx2);display:none}
+.partes button.on{background:var(--bg2)}
+.partes button.on b{color:var(--acc)}
+.partes button.on b::after{content:"–"}
+.partes button.on span{display:block}
+.appfig{position:relative;width:100%;aspect-ratio:1180/540;background:#fff;border-radius:4px;overflow:hidden}
+.appfig img{width:100%;height:auto;filter:grayscale(1)}
+.appfig .pant{position:absolute;top:18%;height:73%;width:16.6%;border:2px solid transparent;border-radius:14px;transition:border-color .25s,background .25s}
+.appfig[data-on] .pant{background:rgba(255,255,255,.55)}
+.appfig[data-on] .pant.hl{border-color:var(--acc);background:none}
+.eje-desc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:24px 5vw;padding:clamp(56px,7vw,110px) var(--pad)}
+.eje-desc h2{font-size:clamp(34px,4vw,60px);font-weight:300}
+.eje-desc .txt{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 3vw;font-size:clamp(17px,1.35vw,20px);color:var(--tx2)}
+.eje-desc .txt p:first-child{color:var(--tx)}
+.eje-datos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:0 var(--pad) clamp(56px,7vw,110px)}
+.eje-datos div{border-top:1px solid var(--ln);padding:14px 20px 0 0;display:grid;gap:8px}
+.eje-datos b{font-size:clamp(40px,4.6vw,80px);font-weight:300;letter-spacing:-.05em;line-height:.95;overflow-wrap:anywhere}
+.eje-datos b.largo{font-size:clamp(28px,2.8vw,48px);letter-spacing:-.035em}
+.eje-datos{gap:28px 0}
+.eje-datos div{padding-right:28px}
+.eje-datos span{font:500 12.5px/1.4 var(--mono);color:var(--tx2)}
+.eje-uso{padding:0 var(--pad) clamp(56px,7vw,110px)}
+.eje-uso h2,.eje-reg h2{font-size:clamp(30px,3.4vw,52px);font-weight:300;margin-bottom:28px}
+.usos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0}
+.usos div{border-top:1px solid var(--ln);padding:16px 24px 0 0}
+.usos b{display:block;font:500 12.5px/1 var(--mono);color:var(--acc);margin-bottom:12px}
+.usos h3{font-size:24px;letter-spacing:-.03em;margin-bottom:8px}
+.usos p{color:var(--tx2);font-size:15.5px}
+.eje-reg{padding:0 var(--pad) clamp(56px,7vw,110px)}
+.registro{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.registro figure{margin:0}
+.registro .r{aspect-ratio:4/3;border-radius:4px;background:var(--bg2);display:grid;place-items:center;overflow:hidden}
+.registro .r.vacio{border:1px dashed var(--ln);background:none;font:500 12.5px/1.4 var(--mono);color:var(--tx3);text-align:center;padding:20px}
+.registro .r img{width:100%;height:100%;object-fit:contain;background:#E9E6DF}
+.registro figcaption{display:flex;justify-content:space-between;margin-top:10px;font-size:14px;color:var(--tx2)}
+.eje-con{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:0 var(--pad) clamp(56px,7vw,110px)}
+.eje-con .mono{margin-right:10px}
+.eje-con a{display:inline-flex;align-items:center;gap:8px;text-decoration:none;padding:10px 14px;border:1px solid var(--ln);border-radius:99px;font-size:14.5px;transition:background .2s,color .2s}
+.eje-con a i{width:8px;height:8px;border-radius:50%}
+.eje-con a:hover{background:var(--tx);color:var(--bg)}
+.eje-nav{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--ln)}
+.eje-nav a{display:grid;gap:10px;padding:clamp(28px,4vw,56px) var(--pad);text-decoration:none;transition:background .3s}
+.eje-nav a+a{border-left:1px solid var(--ln);text-align:right}
+.eje-nav a:hover{background:var(--bg2)}
+.eje-nav span{font:500 12.5px/1 var(--mono);color:var(--tx2)}
+.eje-nav b{font-size:clamp(34px,5vw,80px);font-weight:300;letter-spacing:-.055em;line-height:.95}
+@media(max-width:900px){.eje-hero,.eje-fig,.eje-desc{grid-template-columns:1fr}.eje-fig .lienzo{border-right:0;border-bottom:1px solid var(--ln);min-height:0}.eje-desc .txt{grid-template-columns:1fr}.eje-datos{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 0}.usos,.registro{grid-template-columns:1fr;gap:24px}}
+
+.eje-render{margin:0 var(--pad) clamp(40px,5vw,72px);background:#fff;border-radius:6px;display:grid;place-items:center;padding:clamp(20px,4vw,56px);position:relative}
+.eje-render img{max-height:min(62svh,620px);width:auto;max-width:100%}
+.eje-render .pie{position:absolute;left:16px;bottom:12px;font:500 12px/1 var(--mono);color:#77746c}
+.cuerpo-l{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;padding:0 var(--pad) clamp(56px,7vw,110px)}
+.cuerpo-l div{border-top:1px solid var(--ln);padding:14px 22px 0 0}
+.cuerpo-l b{display:block;font-size:30px;font-weight:300;letter-spacing:-.04em;color:var(--acc);margin-bottom:8px;white-space:nowrap}
+.cuerpo-l p{font-size:15px;color:var(--tx2)}
+.usos{grid-template-columns:repeat(3,minmax(0,1fr))!important;row-gap:28px!important}
+.registro{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+.registro .r{cursor:zoom-in}
+.registro .r.vacio{cursor:default}
+.registro .r img{object-fit:contain;background:#fff}
+#cerrar{position:fixed;right:var(--pad);bottom:22px;z-index:45;width:88px;height:88px;border-radius:50%;border:1px solid var(--ln);background:rgba(11,11,12,.92);backdrop-filter:blur(8px);color:var(--tx);display:grid;place-items:center;text-decoration:none;transition:background .3s,color .3s,transform .4s cubic-bezier(.2,.7,.2,1),opacity .3s}
+#cerrar svg{position:absolute;inset:0;width:100%;height:100%;animation:gira 14s linear infinite}
+#cerrar text{font:500 9.6px var(--mono);fill:currentColor;letter-spacing:.06em}
+#cerrar b{font-size:22px;font-weight:300;transition:transform .3s}
+#cerrar:hover{background:var(--acc);color:var(--bg);transform:scale(1.06)}
+#cerrar:hover b{transform:rotate(90deg)}
+@keyframes gira{to{transform:rotate(360deg)}}
+#ejIdx{position:fixed;left:var(--pad);bottom:22px;z-index:45;display:flex;gap:14px;align-items:center;padding:10px 16px;border:1px solid var(--ln);border-radius:999px;background:rgba(11,11,12,.92);backdrop-filter:blur(8px)}
+#ejIdx a{display:flex;align-items:center;gap:10px;text-decoration:none;font:500 11.5px/1 var(--mono);color:var(--tx3);padding:4px 0}
+#ejIdx a i{width:14px;height:1px;background:var(--tx3);transition:width .3s,background .3s}
+#ejIdx a span{display:none}
+#ejIdx a.act span{display:inline}
+#ejIdx a.act{color:var(--tx)}
+#ejIdx a.act i{width:22px;background:var(--acc)}
+#lb{position:fixed;inset:0;z-index:150;background:rgba(5,5,6,.94);display:grid;grid-template-rows:auto 1fr;opacity:0;pointer-events:none;transition:opacity .3s}
+#lb.ver{opacity:1;pointer-events:auto}
+#lb .lb-top{display:flex;justify-content:space-between;align-items:center;padding:16px var(--pad);font:500 13px/1 var(--mono);color:var(--tx2)}
+#lb .lb-in{overflow:auto;padding:0 var(--pad) 40px;display:grid;justify-items:center}
+#lb img{width:min(100%,980px);height:auto;background:#fff;border-radius:3px}
+@media(max-width:900px){#ejIdx{display:none}}
+#eje{padding-bottom:120px}
+@media(max-width:900px){.cuerpo-l,.registro{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:24px 12px}.usos{grid-template-columns:1fr!important}#cerrar{width:72px;height:72px;top:auto;bottom:18px}}
+/* cursor */
+html.cc,html.cc *{cursor:none!important}
+#cur,#curR{position:fixed;left:0;top:0;pointer-events:none;z-index:300;border-radius:50%;opacity:0;transition:opacity .3s}
+html.cc #cur,html.cc #curR{opacity:1}
+#cur{width:6px;height:6px;margin:-3px 0 0 -3px;background:var(--tx);mix-blend-mode:difference}
+#curR{width:38px;height:38px;margin:-19px 0 0 -19px;border:1px solid rgba(233,230,223,.55);display:grid;place-items:center;transition:width .35s cubic-bezier(.2,.7,.2,1),height .35s cubic-bezier(.2,.7,.2,1),margin .35s cubic-bezier(.2,.7,.2,1),background .3s,border-color .3s,opacity .3s}
+#curR span{font:500 11px/1 var(--mono);white-space:nowrap;opacity:0;transition:opacity .2s;color:var(--bg)}
+#curR::before,#curR::after{content:"";position:absolute;background:var(--acc);opacity:0;transition:opacity .25s}
+#curR::before{left:50%;top:-14px;bottom:-14px;width:1px}
+#curR::after{top:50%;left:-14px;right:-14px;height:1px}
+#curR[data-m=link]{width:58px;height:58px;margin:-29px 0 0 -29px;border-color:var(--acc)}
+#curR[data-m=entrar],#curR[data-m=arrastrar],#curR[data-m=foto],#curR[data-m=volver],#curR[data-m=ver]{width:96px;height:96px;margin:-48px 0 0 -48px;background:var(--acc);border-color:var(--acc)}
+#curR[data-m=entrar] span,#curR[data-m=arrastrar] span,#curR[data-m=foto] span,#curR[data-m=volver] span,#curR[data-m=ver] span{opacity:1}
+#curR[data-m=hora]{width:84px;height:84px;margin:-42px 0 0 -42px;border-color:var(--acc);background:rgba(11,11,12,.55)}
+#curR[data-m=hora] span{opacity:1;color:var(--acc);font-size:15px}
+#curR[data-m=mapa]{width:64px;height:64px;margin:-32px 0 0 -32px;border-color:var(--acc)}
+#curR[data-m=mapa]::before,#curR[data-m=mapa]::after{opacity:.8}
+#curR[data-m=bajar]{width:64px;height:64px;margin:-32px 0 0 -32px;background:var(--tx);border-color:var(--tx)}
+#curR[data-m=bajar] span{opacity:1;font-size:16px}
+html.cc #curR[data-m=goo],html.cc #cur.goo{opacity:0}
+
+.aparece{opacity:0;transform:translateY(18px);transition:opacity .8s,transform .8s}
+.aparece.ok{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .aparece,.linea-p h3{opacity:1;transform:none;transition:none}
+  .stage,.horas .tira{transition:none!important}
+  .hero-lg svg{opacity:1}
+  #dots{display:none}
+  .man-t .w{opacity:1}
+  .pin circle.halo{animation:none;opacity:0}
+  .expande .marco{clip-path:none}
+}
+
+.sang-mini,.sang-main{width:100%;height:100%;display:block;object-fit:contain}
+.sang-main{max-height:560px}
+.sang-zoom{display:block;width:100%;padding:0;border:0;border-radius:5px;overflow:hidden;background:#fff;cursor:zoom-in;}
+.sang-zoom img{width:100%;height:auto;display:block}
+.sang-vistas,.sang-usos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.sang-vistas figure,.sang-escena figure{margin:0}
+.sang-vistas figcaption,.sang-escena figcaption{padding:12px 0;font-size:13px}
+.sang-usos .sang-zoom{margin:12px 0}
+.sang-usos .sang-zoom img{aspect-ratio:1;object-fit:contain}
+@media(max-width:680px){.sang-vistas,.sang-usos{grid-template-columns:1fr}}
+
+.totem-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:start}
+.totem-grid h2{font-size:clamp(42px,6vw,88px);line-height:.97;letter-spacing:-.04em;margin:0 0 24px}
+.totem-grid p{max-width:42ch;font-size:clamp(17px,2vw,23px);line-height:1.4}
+.totem-datos{display:grid;gap:8px;margin:25px 0}
+.totem-datos div{display:grid;grid-template-columns:minmax(85px,1fr) 3fr;gap:10px;border-top:1px solid var(--ln);padding-top:7px}
+.totem-datos dt{font-weight:600}.totem-datos dd{margin:0}
+#totem figure{margin:0}#totem img{width:100%;height:auto;display:block;background:#fff;object-fit:contain;border-radius:5px}
+#totem figcaption{font-size:13px;padding-top:8px}
+.totem-vistas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:28px}
+.totem-vistas img{aspect-ratio:1!important;object-fit:contain}
+@media (max-width:760px){.totem-grid{grid-template-columns:1fr}.totem-vistas{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+
+<header id="hdr">
+  <a class="logo" href="#inicio" aria-label="Kova, volver al inicio"><svg viewBox="-4 -4 372.62 100.07" fill="currentColor" aria-hidden="true"><g class="letra" style="--i:0"><path d="M81.23,92.07s-25.48-.11-26.25-.2L27,24.18h-3.07v67.89H.01V0s23.92,0,23.92,0v17.31s-.04.04-.05.06l.05-.06c2.72-3.43,5.930-6.45,9.52-8.97,3.31-2.35,6.95-4.26,10.83-5.67,4.1-1.49,8.47-2.41,13.02-2.67h23.74v24.18h-27.87l-.05-.12-.05.12,28.16,67.89Z"/></g><g class="letra" style="--i:1"><path d="M168.49,24.18c-7.38-13.7-21.49-23.23-37.91-24.18h-5.420c-16.34.95-30.4,10.4-37.81,23.99-.04.06-.07.12-.1.19-2.23,4.12-3.84,8.62-4.72,13.38-.51,2.75-.78,5.58-.78,8.47,0,3.76.45,7.42,1.3,10.92h0c.59,2.42,1.36,4.75,2.3,7,.58,1.34,1.21,2.66,1.9,3.94,7.38,13.7,21.49,23.23,37.91,24.18h5.42c16.42-.95,30.53-10.48,37.91-24.18,3.51-6.51,5.5-13.95,5.5-21.86s-1.99-15.35-5.5-21.85ZM131.41,67.89c-1.15.19-2.33.29-3.54.29s-2.39-.1-3.54-.29c-10.55-1.68-18.61-10.83-18.61-21.86s8.06-20.17,18.61-21.85c1.15-.19,2.33-.29,3.54-.29s2.39.1,3.54.29c10.55,1.68,18.61,10.82,18.61,21.85s-8.06,20.18-18.61,21.86Z"/></g><g class="letra" style="--i:2"><polygon points="273.9 0 263.9 24.18 245.84 67.89 235.85 92.07 203.09 92.07 193.1 67.89 175.04 24.18 165.04 0 191.21 0 201.21 24.18 219.27 67.89 219.47 68.38 219.67 67.89 237.74 24.18 247.73 0 273.9 0"/></g><g class="letra" style="--i:3"><path d="M340.44,0v10.48c-7.32-6.06-16.55-9.9-26.66-10.48h-5.42c-16.42.95-30.53,10.48-37.91,24.18-3.510,6.5-5.5,13.94-5.5,21.85s1.99,15.35,5.5,21.86c7.38,13.7,21.49,23.23,37.91,24.18h5.42c10.11-.58,19.34-4.42,26.66-10.48v10.48h24.18V0h-24.18ZM311.07,68.18c-1.21,0-2.39-.1-3.540-.29-10.55-1.68-18.61-10.83-18.61-21.86s8.06-20.17,18.61-21.85c1.15-.19,2.33-.29,3.54-.29s2.39.1,3.54.29c10.55,1.68,18.61,10.820,18.61,21.85s-8.06,20.18-18.61,21.86c-1.15.19-2.33.29-3.54.29Z"/></g></svg></a>
+  <nav aria-label="Secciones" id="nav">
+    <a href="#manifiesto">Proyecto</a><a href="#contexto">Contexto</a><a href="#hoy">Hoy</a><a href="#propuesta">Propuesta</a><a href="#sistema">Sistema</a><a href="#cuadra">La cuadra</a><a href="#piloto">Piloto</a>
+  </nav>
+  <span class="est">Preentrega · 03.12.2026</span>
+  <div class="progreso" aria-hidden="true"><i id="prog"></i></div>
+</header>
+
+<main id="home">
+
+<section id="inicio" aria-label="Kova" data-cursor="goo">
+  <div class="tags" aria-hidden="true"><span>Diseño urbano</span><span>Mobiliario</span><span>Interfaz</span><span>Microcentro · Buenos Aires</span></div>
+  <div class="hero-lg" id="heroLg"><svg viewBox="-4 -4 372.62 100.07" fill="currentColor" role="img" aria-label="Kova"><g class="letra" style="--i:0"><path d="M81.23,92.07s-25.48-.11-26.25-.2L27,24.18h-3.07v67.89H.01V0s23.92,0,23.92,0v17.31s-.04.04-.05.06l.05-.06c2.72-3.43,5.930-6.45,9.52-8.97,3.31-2.35,6.95-4.26,10.83-5.67,4.1-1.49,8.47-2.41,13.02-2.67h23.74v24.18h-27.87l-.05-.12-.05.12,28.16,67.89Z"/></g><g class="letra" style="--i:1"><path d="M168.49,24.18c-7.38-13.7-21.49-23.23-37.91-24.18h-5.420c-16.34.95-30.4,10.4-37.81,23.99-.04.06-.07.12-.1.19-2.23,4.12-3.84,8.62-4.72,13.38-.51,2.75-.78,5.58-.78,8.47,0,3.76.45,7.42,1.3,10.92h0c.59,2.42,1.36,4.75,2.3,7,.58,1.34,1.21,2.66,1.9,3.94,7.38,13.7,21.49,23.23,37.91,24.18h5.42c16.42-.95,30.53-10.48,37.91-24.18,3.51-6.51,5.5-13.95,5.5-21.86s-1.99-15.35-5.5-21.85ZM131.41,67.89c-1.15.19-2.33.29-3.54.29s-2.39-.1-3.54-.29c-10.55-1.68-18.61-10.83-18.61-21.86s8.06-20.17,18.61-21.85c1.15-.19,2.33-.29,3.54-.29s2.39.1,3.54.29c10.55,1.68,18.61,10.82,18.61,21.85s-8.06,20.18-18.61,21.86Z"/></g><g class="letra" style="--i:2"><polygon points="273.9 0 263.9 24.18 245.84 67.89 235.85 92.07 203.09 92.07 193.1 67.89 175.04 24.18 165.04 0 191.21 0 201.21 24.18 219.27 67.89 219.47 68.38 219.67 67.89 237.74 24.18 247.73 0 273.9 0"/></g><g class="letra" style="--i:3"><path d="M340.44,0v10.48c-7.32-6.06-16.55-9.9-26.66-10.48h-5.42c-16.42.95-30.53,10.48-37.91,24.18-3.510,6.5-5.5,13.94-5.5,21.85s1.99,15.35,5.5,21.86c7.38,13.7,21.49,23.23,37.91,24.18h5.42c10.11-.58,19.34-4.42,26.66-10.48v10.48h24.18V0h-24.18ZM311.07,68.18c-1.21,0-2.39-.1-3.540-.29-10.55-1.68-18.61-10.83-18.61-21.86s8.06-20.17,18.61-21.85c1.15-.19,2.33-.29,3.54-.29s2.39.1,3.54.29c10.55,1.68,18.61,10.820,18.61,21.85s-8.06,20.18-18.61,21.86c-1.15.19-2.33.29-3.54.29Z"/></g></svg></div>
+  <p class="lema-hero"><b>Una pausa en la calle.</b><span>Pasá el cursor por la palabra</span></p>
+  <canvas id="dots" aria-hidden="true"></canvas>
+  <div class="hero-pie">
+    <h1>Una sobremesa urbana para la pausa del mediodía en el Microcentro porteño.</h1>
+    <dl>
+      <dt>Lugar</dt><dd>Lavalle, entre Maipú y San Martín</dd>
+      <dt>Franja</dt><dd>12 a 15 h, días hábiles</dd>
+      <dt>Sistema</dt><dd>5 piezas de mobiliario + 1 app</dd>
+    </dl>
+    <span class="bajar">/// Bajá para recorrer</span>
+  </div>
+</section>
+
+<section id="manifiesto" aria-label="El proyecto" data-cursor="bajar">
+  <div class="man-pin">
+    <p class="mono">El proyecto</p>
+    <p class="man-t" id="manT">El Microcentro está hecho para llegar, no para quedarse. Al mediodía miles de personas salen al mismo tiempo, buscan algo cerca y no encuentran dónde frenar. Kova hace lugar a la pausa en la calle que ya existe.</p>
+  </div>
+</section>
+
+<section class="band" aria-label="Cifras"><div class="wrap">
+  <div class="cifras">
+    <div class="cifra aparece"><span class="mono">Personas por día</span><b data-to="1" data-pre="+" data-suf=" M">+1 M</b><span>recorrían el Microcentro antes de la pandemia.</span><i>Plan de Transformación del Microcentro, GCBA 2022</i></div>
+    <div class="cifra aparece"><span class="mono">Trabajadores</span><b data-to="4650">4.650</b><span>en cuatro edificios de oficinas a pocas cuadras del tramo.</span><i>Estimación propia por edificio</i></div>
+    <div class="cifra aparece"><span class="mono">No sabe dónde quedarse</span><b data-to="67" data-suf="%">67%</b><span>de quienes trabajan en la zona, durante su pausa.</span><i>Encuesta propia · 36 respuestas</i></div>
+    <div class="cifra aparece"><span class="mono">Elige por cercanía</span><b data-to="7" data-suf=" de 10">7 de 10</b><span>deciden dónde comer según el tiempo y la distancia.</span><i>Encuesta propia · 36 respuestas</i></div>
+  </div>
+</div></section>
+
+<section id="contexto" aria-label="Dónde">
+  <div class="donde-pin">
+    <div class="donde-txt">
+      <p class="mono">Contexto</p>
+      <div class="dt on" data-k="0"><h2>El Microcentro.</h2><p>El centro de oficinas de Buenos Aires: 1,4 km² entre Plaza San Martín y Plaza de Mayo.</p></div>
+      <div class="dt" data-k="1"><h2>Hecho para trabajar.</h2><p>La mayor parte de lo que hay son oficinas. Florida y Lavalle son peatonales: calles enteras para caminar, que al mediodía se llenan de golpe.</p></div>
+      <div class="dt" data-k="2"><h2>Nuestra cuadra.</h2><p>Lavalle, entre Maipú y San Martín, cruzada por Florida. Ahí empieza Kova.</p></div>
+      <div class="dpasos" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
+      <p class="fuente">Datos: Plan de Transformación del Microcentro, GCBA (2022). Plano esquemático, sin escala.</p>
+    </div>
+    <div class="donde-map" data-cursor="mapa"><svg id="mapa" viewBox="-20 -20 1040 1060" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Esquema del Microcentro de Buenos Aires con Lavalle entre Maipú y San Martín marcada">
+  <rect x="-200" y="-200" width="1400" height="1500" fill="#0B0B0C"/>
+  <rect class="zona" x="40" y="60" width="840" height="940" rx="6"/>
+  <path class="verde" d="M470 8H650V60H470Z"/><path class="verde" d="M775 900H855V972H775Z"/>
+  <path class="peat" d="M460 80V890M60 440H860"/>
+  <path class="av" d="M60 40V1020"/><path class="ca" d="M160 40V1020"/><path class="ca" d="M260 40V1020"/><path class="ca" d="M360 40V1020"/><path class="ca" d="M460 40V1020"/><path class="ca" d="M560 40V1020"/><path class="ca" d="M660 40V1020"/><path class="ca" d="M760 40V1020"/><path class="av" d="M860 40V1020"/><path class="ca" d="M30 80H900"/><path class="av" d="M30 170H900"/><path class="ca" d="M30 260H900"/><path class="ca" d="M30 350H900"/><path class="ca" d="M30 440H900"/><path class="av" d="M30 530H900"/><path class="ca" d="M30 620H900"/><path class="ca" d="M30 710H900"/><path class="ca" d="M30 800H900"/><path class="ca" d="M30 890H900"/><path class="av" d="M30 980H900"/><path class="av" d="M790 900L60 530"/>
+  <path id="tramo" class="tramo" pathLength="1" d="M360 440H560"/>
+  <g class="lbls"><text class="lc" x="165" y="352" transform="rotate(90 165 352)">Suipacha</text><text class="lc" x="265" y="352" transform="rotate(90 265 352)">Esmeralda</text><text class="lc" x="365" y="352" transform="rotate(90 365 352)">Maipú</text><text class="lc" x="465" y="352" transform="rotate(90 465 352)">Florida · peatonal</text><text class="lc" x="565" y="352" transform="rotate(90 565 352)">San Martín</text><text class="lc" x="665" y="352" transform="rotate(90 665 352)">Reconquista</text><text class="lc" x="765" y="352" transform="rotate(90 765 352)">25 de Mayo</text><text class="lc" x="372" y="254">Viamonte</text><text class="lc" x="372" y="344">Tucumán</text><text class="lc" x="372" y="434">Lavalle · peatonal</text><text class="lc" x="372" y="614">Sarmiento</text><text class="la" x="66" y="60" transform="rotate(90 66 60)">Carlos Pellegrini</text><text class="la" x="866" y="60" transform="rotate(90 866 60)">L. N. Alem</text><text class="la" x="70" y="164">Av. Córdoba</text><text class="la" x="70" y="524">Av. Corrientes</text><text class="la" x="70" y="974">Av. de Mayo</text></g>
+  <g class="lugar"><text x="560" y="34" text-anchor="middle">Plaza San Martín</text><text x="815" y="940" text-anchor="middle">Plaza de Mayo</text><text x="905" y="520" class="rio">→ Río de la Plata</text></g>
+  <g id="tramoLbl" class="tlbl" opacity="0"><circle cx="460" cy="440" r="6"/><text x="372" y="462">Tramo de Kova</text></g>
+</svg></div>
+  </div>
+</section>
+
+<section class="band" id="hoy" aria-label="La pausa hoy"><div class="wrap">
+  <div class="sec-h"><p class="mono">La pausa hoy</p><div><h2 class="aparece">Hoy, la pausa es un trámite.</h2><p class="intro aparece">Salir a comer es buscar dónde: una persiana, el borde de un local, una moto. Muchos terminan volviendo a comer al escritorio.</p></div></div>
+  <p class="tramite" id="tramite" aria-label="Oficina, salir, caminar, buscar, esperar, comer, volver"><span>oficina</span><em>→</em><span>salir</span><em>→</em><span>caminar</span><em>→</em><span class="mal">buscar</span><em>→</em><span class="mal">esperar</span><em>→</em><span>comer</span><em>→</em><span>volver</span></p>
+</div>
+  <figure class="expande" id="expande" data-cursor="foto"><div class="marco"><img src="img/florida_1434.jpg" alt="Florida a las 14:34: gente que camina con comida en la mano, sin dónde detenerse." loading="lazy"></div><figcaption><span>Salir a comer es caminar con la comida en la mano.</span><span class="mono">Florida · 14:34 · registro propio</span></figcaption></figure>
+<div class="wrap">
+  <div class="encuesta">
+    <div>
+      <p class="pre aparece">Le preguntamos a 36 personas que trabajan en el Microcentro cómo es su mediodía.</p>
+      <div class="tabs" role="tablist" aria-label="Resultados de la encuesta">
+        <button role="tab" aria-selected="true" data-n="24" data-p="67" data-t="no sabe dónde quedarse durante su pausa.">Dónde quedarse</button>
+        <button role="tab" aria-selected="false" data-n="17" data-p="47" data-t="sale y usa la calle en su pausa del mediodía.">Salir al mediodía</button>
+        <button role="tab" aria-selected="false" data-n="26" data-p="73" data-t="elige dónde comer según el tiempo y la cercanía.">Tiempo y cercanía</button>
+        <button role="tab" aria-selected="false" data-n="32" data-p="90" data-t="pasa seis horas o más por día en el Microcentro.">Horas en la zona</button>
+      </div>
+      <div class="enc-num" id="encNum" aria-live="polite">0%</div><p class="enc-txt" id="encTxt">no sabe dónde quedarse durante su pausa.</p>
+    </div>
+    <div class="gente36" id="gente36" aria-hidden="true"></div>
+  </div>
+  <p class="fuente" style="margin-top:22px">Encuesta propia a quienes trabajan en Microcentro · 36 respuestas · 2026.</p>
+  <div class="campo-h"><h3 class="aparece">Lo que vimos en la calle.</h3><p>Pasá el cursor o tocá una foto para ver a quién miramos.<br>Arrastrá para recorrer.</p></div>
+  <div class="campo" id="campo" data-cursor="arrastrar" aria-label="Registros de campo">
+    <figure tabindex="0"><div class="foto"><span class="tag">La Vicentina · 13:00</span><img class="bg" src="img/vicentina_13.jpg" alt="Grupo frente a La Vicentina comiendo de pie sobre la vereda." loading="lazy"><img class="rc" src="img/recorte_vicentina_13.webp" alt="" loading="lazy"></div><figcaption><b>El borde del local hace de lugar.</b><span>Esperan, comen y conversan de pie sobre la vereda, frente a la vidriera.</span></figcaption></figure>
+    <figure tabindex="0"><div class="foto"><span class="tag">Registro de campo</span><img class="bg" src="img/sentado_asi.jpg" alt="Un hombre agachado contra la pared de un local." loading="lazy"><img class="rc" src="img/recorte_sentado_asi.webp" alt="" loading="lazy"></div><figcaption><b>¿Por qué está sentado así?</b><span>Agachado contra una pared, en plena esquina, mirando el celular.</span></figcaption></figure>
+    <figure tabindex="0"><div class="foto"><span class="tag">Registro de campo</span><img class="bg" src="img/bolsa.jpg" alt="Una persona camina por la vereda con una bolsa de comida para llevar; otras esperan apoyadas en una escalera." loading="lazy"><img class="rc" src="img/recorte_bolsa.webp" alt="" loading="lazy"></div><figcaption><b>¿Dónde se come lo que se compra?</b><span>La comida va en la mano: el lugar donde se compra no siempre es donde se come.</span></figcaption></figure>
+    <figure tabindex="0"><div class="foto"><span class="tag">Registro de campo</span><img class="bg" src="img/banco_contenedor.jpg" alt="Un banco tapizado junto a un contenedor de basura." loading="lazy"><img class="rc" src="img/recorte_banco_contenedor.webp" alt="" loading="lazy"></div><figcaption><b>¿Es una elección si no hay alternativas?</b><span>El único banco de la cuadra, al lado del contenedor de basura.</span></figcaption></figure>
+  </div>
+  <div class="flechas"><button type="button" id="cPrev" aria-label="Foto anterior">←</button><button type="button" id="cNext" aria-label="Foto siguiente">→</button></div>
+</div></section>
+
+<section class="band" id="propuesta" aria-label="La propuesta"><div class="wrap">
+  <div class="sec-h"><p class="mono">La propuesta</p><div><h2 class="aparece">Hacer lugar a la pausa.</h2><p class="intro aparece">No hace falta una plaza nueva. Hace falta que la calle que ya existe ofrezca un lugar para quedarse, justo en el momento en que se llena. Pública, gratuita y sin obligación de consumir.</p></div></div>
+  <div class="proceso">
+    <div class="linea-p aparece" style="--k:0"><h3>Reconocer</h3><p><b>Información</b>La línea en el piso, el LED verde y la app muestran dónde hay lugar.</p></div>
+    <div class="linea-p aparece" style="--k:2"><h3>Elegir</h3><p><b>Tres escenas</b>Pausa individual, para comer o compartida: cada pieza responde a una.</p></div>
+    <div class="linea-p aparece" style="--k:1"><h3>Quedarse</h3><p><b>Equipamiento</b>Apoyos para detenerse y permanecer de 30 a 60 minutos.</p></div>
+    <div class="linea-p aparece" style="--k:3"><h3>Devolver</h3><p><b>Condiciones de uso</b>Lo móvil vuelve al locker y la calle vuelve a ser paso.</p></div>
+  </div>
+  <div class="dia-barra aparece" aria-label="Un día en el Microcentro">
+    <div class="tramo-d" style="--a:0;--b:3"><b>07 — 10</b><span>Llegar</span><small>La calle es para pasar.</small></div>
+    <div class="tramo-d" style="--a:3;--b:5"><b>10 — 12</b><span>Trabajar</span><small>Adentro.</small></div>
+    <div class="tramo-d med" style="--a:5;--b:8"><b>12 — 15</b><span>Quedarse</span><small>Acá entra Kova.</small></div>
+    <div class="tramo-d" style="--a:8;--b:11"><b>15 — 18</b><span>Trabajar</span><small>Adentro.</small></div>
+    <div class="tramo-d" style="--a:11;--b:13"><b>18 — 20</b><span>Volver</span><small>La calle es para pasar.</small></div>
+  </div>
+</div></section>
+
+<section class="band" id="totem" aria-labelledby="totem-titulo"><div class="wrap">
+  <div class="totem-grid">
+    <div>
+      <h2 id="totem-titulo">Acá empieza KOVA</h2>
+      <p>En la esquina, el tótem marca el inicio del recorrido. El calado atraviesa las placas y cambia de lectura a medida que te acercás o lo rodeás.</p>
+      <dl class="totem-datos">
+        <div><dt>Altura</dt><dd>2,40 m</dd></div>
+        <div><dt>Conjunto</dt><dd>10 placas caladas de acero galvanizado</dd></div>
+        <div><dt>Acabado</dt><dd>Celeste KOVA · pintura poliéster en polvo para exterior</dd></div>
+        <div><dt>Unión</dt><dd>Separadores y espárragos de acero inoxidable</dd></div>
+      </dl>
+      <figure class="totem-contexto"><a href="img/totem_en_esquina.jpg"><img src="img/totem_en_esquina.jpg" alt="Tótem al inicio del recorrido junto a una figura de 1,70 m" loading="lazy" width="1580" height="1070"></a><figcaption>Implantación ilustrativa · figura de referencia de 1,70 m</figcaption></figure>
+    </div>
+    <figure><a href="img/render_totem.jpg"><img src="img/render_totem.jpg" alt="Vista en tres cuartos del tótem celeste con diez placas caladas" loading="lazy" width="1150" height="1500"></a></figure>
+  </div>
+  <div class="totem-vistas">
+    <figure><a href="img/totem_frente.jpg"><img src="img/totem_frente.jpg" alt="Vista frontal del calado" loading="lazy" width="960" height="1300"></a><figcaption>Frente</figcaption></figure>
+    <figure><a href="img/totem_lateral.jpg"><img src="img/totem_lateral.jpg" alt="Vista lateral de las diez placas y sus separadores" loading="lazy" width="960" height="1300"></a><figcaption>Perfil</figcaption></figure>
+    <figure><a href="img/totem_detalle.jpg"><img src="img/totem_detalle.jpg" alt="Detalle de los cantos del calado y las uniones entre placas" loading="lazy" width="1200" height="950"></a><figcaption>Calado y uniones</figcaption></figure>
+  </div>
+</div></section>
+
+<section class="band" id="sistema" aria-label="El sistema" style="padding-top:0"><div class="wrap">
+  <div class="sec-h"><p class="mono">El sistema · 6 ejes</p><div><h2 class="aparece">Cinco piezas y una app. Un mismo sistema.</h2><p class="intro aparece">Cada eje responde a una forma de pausa y funciona con los demás. Entrá a cada uno para ver cómo es, cómo se usa y en qué estado está.</p></div></div>
+  <div class="ejes" id="ejesLista"></div>
+  <div class="ejes-pie"><span>Fijo ⥄ móvil · permanente ⥄ temporal</span><div class="flechas ejes-nav"><button type="button" id="ePrev" aria-label="Eje anterior">←</button><button type="button" id="eNext" aria-label="Eje siguiente">→</button></div></div>
+</div></section>
+
+<section id="cuadra" aria-label="La cuadra a lo largo del día">
+  <div class="sticky">
+    <div class="esc-top">
+      <div><h2>La cuadra, de 07 a 20.</h2><p>Mové el reloj o seguí bajando: cómo se usa Lavalle durante el día y qué cambia con Kova.</p></div>
+      <span class="rot"><i style="background:var(--acc)"></i>Lavalle, entre Maipú y San Martín</span>
+    </div>
+    <div class="scene" id="scene" data-cursor="hora">
+      <div class="stage" id="stage">
+        <svg class="base" id="escenaSvg" viewBox="0 0 3000 1000" preserveAspectRatio="none" role="img" aria-label="Corte-vista esquemático de Lavalle: fachadas de planta baja y la vereda peatonal."></svg>
+        <svg class="solado" id="solado" viewBox="0 0 3000 1000" preserveAspectRatio="none" aria-hidden="true"></svg>
+        <svg class="pz" id="pzCafecito" viewBox="0 0 3000 1000" preserveAspectRatio="none" aria-hidden="true" style="transform-origin:7% 94%"></svg>
+        <svg class="pz" id="pzPicada" viewBox="0 0 3000 1000" preserveAspectRatio="none" aria-hidden="true" style="transform-origin:23.6% 94%"></svg>
+        <svg class="pz" id="pzComodin" viewBox="0 0 3000 1000" preserveAspectRatio="none" aria-hidden="true" style="transform-origin:37.8% 94%"></svg>
+        <svg class="pz" id="pzSobremesa" viewBox="0 0 3000 1000" preserveAspectRatio="none" aria-hidden="true" style="transform-origin:58.6% 94%"></svg>
+        <svg class="pz" id="pzSanguchito" viewBox="0 0 3000 1000" preserveAspectRatio="none" aria-hidden="true" style="transform-origin:84.9% 94%"></svg>
+        <div class="luz" id="luz"></div>
+        <canvas class="gente" id="gente" aria-hidden="true"></canvas>
+        <div class="tint" id="tint"></div>
+      </div>
+      <span class="rot lbl" id="lbl"><i></i>Corte-vista · Lavalle hoy</span>
+      <div class="leyenda" aria-hidden="true"><span><i style="background:var(--tx2)"></i>pasa</span><span><i style="background:var(--acc)"></i>se queda</span></div>
+      <div class="acciones">
+        <div class="toggle" id="toggle" role="group" aria-label="Comparar la cuadra">
+          <button type="button" id="vHoy" aria-pressed="true">Hoy</button>
+          <button type="button" id="vRec" aria-pressed="false">Con Kova</button>
+        </div>
+      </div>
+    </div>
+    <div class="paso" aria-live="polite"><div class="mono" id="pasoH">08:00 — 10:00 · llegada</div><h3 id="pasoT">La calle es un pasillo.</h3><p id="pasoP">Todos van hacia la oficina. Nadie se detiene.</p></div>
+    <div class="reloj">
+      <div class="horas" aria-hidden="true"><div class="tira" id="tira"></div></div>
+      <div class="linea">
+        <div class="eje"></div>
+        <div class="franja" style="background:var(--celeste)" id="fLl"></div>
+        <div class="franja" style="background:var(--amarillo)" id="fPa"></div>
+        <div class="franja" style="background:var(--bordo2)" id="fSa"></div>
+        <input type="range" id="hora" min="7" max="20" step="0.25" value="8" aria-label="Hora del día en Lavalle" aria-valuetext="08:00">
+        <div class="marca" id="marca"></div>
+      </div>
+      <div class="puntos">
+        <button type="button" data-h="8.5">Llegada<small>08–10</small></button>
+        <button type="button" data-h="13">Pausa<small>12–15</small></button>
+        <button type="button" data-h="18.5">Salida<small>18–19</small></button>
+        <span class="ayuda">Arrastrá, tocá una franja o usá ← →. Horarios: relevamiento propio.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="piloto" aria-label="El piloto"><div class="wrap">
+  <div class="sec-h"><p class="mono">Próximo paso</p><div><h2 class="aparece">Probarlo en una cuadra.</h2><p class="intro aparece">Un piloto es una prueba real y acotada: instalamos Kova en una sola cuadra por un tiempo, medimos qué pasa y aprendemos antes de llevarlo a otras calles.</p></div></div>
+  <div class="piloto-grid">
+    <div class="plano aparece">
+      <svg viewBox="0 0 600 560" role="img" aria-label="Plano esquemático: Lavalle entre San Martín y Maipú, cruzada por Florida">
+        <rect class="peat" x="285" y="0" width="30" height="560"/><rect class="peat" x="0" y="345" width="600" height="30"/>
+        <g class="cuadra">
+          <rect x="10" y="60" width="45" height="125"/><rect x="85" y="60" width="200" height="125"/><rect x="315" y="60" width="200" height="125"/><rect x="545" y="60" width="45" height="125"/>
+          <rect x="10" y="215" width="45" height="130"/><rect x="85" y="215" width="200" height="130"/><rect x="315" y="215" width="200" height="130"/><rect x="545" y="215" width="45" height="130"/>
+          <rect x="10" y="375" width="45" height="130"/><rect x="85" y="375" width="200" height="130"/><rect x="315" y="375" width="200" height="130"/><rect x="545" y="375" width="45" height="130"/>
+          <rect x="10" y="535" width="45" height="25"/><rect x="85" y="535" width="200" height="25"/><rect x="315" y="535" width="200" height="25"/><rect x="545" y="535" width="45" height="25"/>
+        </g>
+        <path d="M300 200V520" stroke="#FFCE06" stroke-width="10" stroke-linecap="round"/>
+        <g font-family="IBM Plex Mono, monospace" font-size="12" fill="#9A978F">
+          <text x="92" y="44">Reconquista</text><text x="92" y="204">San Martín</text><text x="92" y="364" fill="#E9E6DF">Florida · peatonal</text><text x="92" y="524">Maipú</text>
+          <text x="294" y="30" transform="rotate(-90 294 30)" text-anchor="end">Lavalle · peatonal</text>
+          <text x="64" y="30" transform="rotate(-90 64 30)" text-anchor="end">Corrientes</text><text x="524" y="30" transform="rotate(-90 524 30)" text-anchor="end">Tucumán</text>
+        </g>
+        <g font-family="Inter, sans-serif" font-size="14" font-weight="600" fill="#FFCE06"><text x="326" y="285">cuadra 1</text><text x="326" y="445">cuadra 2</text></g>
+        <g class="pin" id="pinFlorida" tabindex="0" role="button" aria-label="Ver Florida y Lavalle a las 14:34" aria-pressed="false"><circle class="halo" cx="300" cy="360" r="16" fill="none" stroke="#FFCE06" stroke-width="2"/><circle cx="300" cy="360" r="13" fill="#0B0B0C" stroke="#E9E6DF" stroke-width="3"/><circle cx="300" cy="360" r="4" fill="#E9E6DF"/></g>
+      </svg>
+      <div class="foto" id="fotoFlorida"><img src="img/florida_1434.jpg" alt="Florida a las 14:34, gente caminando con comida." loading="lazy"><p><b>Florida · 14:34.</b> El cruce de las dos peatonales, en el medio del tramo: por acá pasa la pausa.</p></div>
+      <p class="fuente" style="margin:8px 2px 0">Esquema sin escala. Tocá el punto del cruce.</p>
+    </div>
+    <div class="aparece">
+      <div class="etapas">
+        <div><b>Antes</b><span>Observamos la cuadra de 12 a 15: cuánta gente pasa, quién se queda y dónde.</span></div>
+        <div><b>Durante</b><span>Instalamos Cafecito, Picada, Sobremesa, Sanguchito y los Comodín, y repetimos la misma observación.</span></div>
+        <div><b>Después</b><span>Comparamos, ajustamos las piezas y decidimos si se extiende a más cuadras.</span></div>
+      </div>
+      <p style="font-size:18px;margin:18px 0 4px">Qué vamos a medir</p>
+      <div class="observa">
+        <div><b>Quién se queda</b><span>Solo, de a dos o en grupo.</span></div>
+        <div><b>Cuánto tiempo</b><span>Si la pausa entra en 30 a 60 minutos.</span></div>
+        <div><b>Cómo se comparte</b><span>Si la gente sigue pasando sin problema.</span></div>
+        <div><b>Qué vuelve</b><span>Cuántos Comodín salen y regresan al locker.</span></div>
+      </div>
+      <p class="fuente">El tramo rodea oficinas y comida rápida: cuatro edificios cercanos suman más de 4.600 trabajadores (estimación propia). El piloto es una propuesta.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="cierre" aria-label="Cierre" style="background:var(--bordo)"><div class="wrap">
+  <p class="mono aparece" style="margin-bottom:22px">Lo que necesitamos</p>
+  <h2 class="aparece">Para hacer la prueba, <span>necesitamos a tres.</span></h2>
+  <div class="aliados">
+    <div class="aparece"><b>La Ciudad</b><p>Que habilite usar una cuadra de la peatonal durante el piloto.</p></div>
+    <div class="aparece"><b>Los comercios de la cuadra</b><p>Que acompañen: la gente que se queda está a pasos de sus locales.</p></div>
+    <div class="aparece"><b>Las empresas de la zona</b><p>Que inviten a sus equipos a usarla y nos cuenten cómo les fue.</p></div>
+  </div>
+  <div class="cierre-lg aparece"><svg viewBox="-4 -4 372.62 100.07" fill="currentColor" role="img" aria-label="Kova"><g class="letra" style="--i:0"><path d="M81.23,92.07s-25.48-.11-26.25-.2L27,24.18h-3.07v67.89H.01V0s23.92,0,23.92,0v17.31s-.04.04-.05.06l.05-.06c2.72-3.43,5.930-6.45,9.52-8.97,3.31-2.35,6.95-4.26,10.83-5.67,4.1-1.49,8.47-2.41,13.02-2.67h23.74v24.18h-27.87l-.05-.12-.05.12,28.16,67.89Z"/></g><g class="letra" style="--i:1"><path d="M168.49,24.18c-7.38-13.7-21.49-23.23-37.91-24.18h-5.420c-16.34.95-30.4,10.4-37.81,23.99-.04.06-.07.12-.1.19-2.23,4.12-3.84,8.62-4.72,13.38-.51,2.75-.78,5.58-.78,8.47,0,3.76.45,7.42,1.3,10.92h0c.59,2.42,1.36,4.75,2.3,7,.58,1.34,1.21,2.66,1.9,3.94,7.38,13.7,21.49,23.23,37.91,24.18h5.42c16.42-.95,30.53-10.48,37.91-24.18,3.51-6.51,5.5-13.95,5.5-21.86s-1.99-15.35-5.5-21.85ZM131.41,67.89c-1.15.19-2.33.29-3.54.29s-2.39-.1-3.54-.29c-10.55-1.68-18.61-10.83-18.61-21.86s8.06-20.17,18.61-21.85c1.15-.19,2.33-.29,3.54-.29s2.39.1,3.54.29c10.55,1.68,18.61,10.82,18.61,21.85s-8.06,20.18-18.61,21.86Z"/></g><g class="letra" style="--i:2"><polygon points="273.9 0 263.9 24.18 245.84 67.89 235.85 92.07 203.09 92.07 193.1 67.89 175.04 24.18 165.04 0 191.21 0 201.21 24.18 219.27 67.89 219.47 68.38 219.67 67.89 237.74 24.18 247.73 0 273.9 0"/></g><g class="letra" style="--i:3"><path d="M340.44,0v10.48c-7.32-6.06-16.55-9.9-26.66-10.48h-5.42c-16.42.95-30.53,10.48-37.91,24.18-3.510,6.5-5.5,13.94-5.5,21.85s1.99,15.35,5.5,21.86c7.38,13.7,21.49,23.23,37.91,24.18h5.42c10.11-.58,19.34-4.42,26.66-10.48v10.48h24.18V0h-24.18ZM311.07,68.18c-1.21,0-2.39-.1-3.540-.29-10.55-1.68-18.61-10.83-18.61-21.86s8.06-20.17,18.61-21.85c1.15-.19,2.33-.29,3.54-.29s2.39.1,3.54.29c10.55,1.68,18.61,10.820,18.61,21.85s-8.06,20.18-18.61,21.86c-1.15.19-2.33.29-3.54.29Z"/></g></svg></div>
+</div></section>
+</main>
+
+<article id="eje" hidden></article>
+<a id="cerrar" href="#sistema" hidden data-cursor="volver" aria-label="Volver al sistema"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><path id="circ" d="M50 50m-38 0a38 38 0 1 1 76 0a38 38 0 1 1-76 0"/></defs><text><textPath href="#circ">VOLVER AL SISTEMA · VOLVER AL SISTEMA · </textPath></text></svg><b>×</b></a>
+<nav id="ejIdx" hidden aria-label="Ejes del sistema"></nav>
+<div id="lb" role="dialog" aria-modal="true" aria-label="Ficha técnica"><div class="lb-top"><span id="lbT">Ficha técnica</span><button type="button" class="btn" id="lbX" data-cursor="volver">Cerrar ×</button></div><div class="lb-in"><img id="lbI" alt=""></div></div>
+<div id="cur" aria-hidden="true"></div><div id="curR" aria-hidden="true"><span id="curL"></span></div>
+
+<footer>
+  <p style="color:var(--tx)">Violeta Lowe · Felicitas Zaballa · G.57<br>Laboratorio de Diseño VIII · Licenciatura en Diseño · Universidad Torcuato Di Tella · 2026</p>
+  <p class="fuente">Fuentes: encuesta propia (36 respuestas) y relevamiento de campo en Microcentro, 2026. Plan de Transformación del Microcentro Porteño, GCBA (2022). Corte-vista y piezas: dibujos esquemáticos propios según las fichas técnicas de diciembre de 2026. Renders: propios. Piloto, solado y app: propuesta.</p>
+</footer>
+
+<script>
+{
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const clamp = (v,a,b) => Math.max(a,Math.min(b,v));
+const lerp = (a,b,t) => a+(b-a)*t;
+const ease = t => t<.5 ? 4*t*t*t : 1-(-2*t+2)**3/2;
+const fmt = h => { const H=Math.floor(h), M=Math.round((h-H)*60); return String(H).padStart(2,'0')+':'+String(M===60?0:M).padStart(2,'0'); };
+const home=$('#home'), vista=$('#eje'), cerrar=$('#cerrar'), ejIdx=$('#ejIdx');
+const dpr=Math.min(2,devicePixelRatio||1);
+const ACC='#FFCE06';
+
+/* ---------- aparición al bajar ---------- */
+const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('ok'); io.unobserve(e.target); } }),{threshold:.15});
+const observar=root=>root.querySelectorAll('.aparece:not(.ok)').forEach(el=>io.observe(el));
+observar(document);
+
+/* ---------- piezas Kova en vista, según las fichas técnicas (cm, hacia arriba) ----------
+   c = chapa (línea gruesa) · f = superficie · t = línea fina · v = verde · tercer valor: parte */
+const KV=(()=>{
+  const rr=(x,y,w,h,r)=>`M${x+r} ${y}H${x+w-r}A${r} ${r} 0 0 1 ${x+w} ${y+r}V${y+h-r}A${r} ${r} 0 0 1 ${x+w-r} ${y+h}H${x+r}A${r} ${r} 0 0 1 ${x} ${y+h-r}V${y+r}A${r} ${r} 0 0 1 ${x+r} ${y}Z`;
+  const R=(x,y,w,h)=>`M${x} ${y}H${x+w}V${y+h}H${x}Z`;
+  const planta=(x,y)=>`M${x} ${y}C${x-14} ${y+6} ${x-10} ${y+30} ${x+4} ${y+28}C${x+2} ${y+46} ${x+24} ${y+52} ${x+30} ${y+36}C${x+46} ${y+40} ${x+50} ${y+16} ${x+36} ${y+10}C${x+40} ${y-2} ${x+14} ${y-8} ${x} ${y}Z`;
+  // Sobremesa
+  const postes=[140,457,774].map(x=>`M${x} 250C${x} 276 ${x-28} 290 ${x-58} 298M${x} 250C${x} 276 ${x+28} 290 ${x+58} 298`).join('');
+  const fustes=[140,457,774].map(x=>R(x-5,0,10,250)).join('');
+  const bancos=[[110,270],[420,180],[640,120]].map(([x,w])=>R(x,41,w,4)).join('');
+  const patas=[[110,270],[420,180],[640,120]].map(([x,w])=>`M${x+14} 41V5Q${x+14} 0 ${x+20} 0M${x+w-14} 41V5Q${x+w-14} 0 ${x+w-20} 0`).join('');
+  // Alzado esquemático de la estación ovalada en la escena de la peatonal.
+  let sp='', sr='', sq='', sl='';
+  for(let k=0;k<10;k++){
+    const cx=79-73*Math.cos((k+.5)*Math.PI/10);
+    if(k) sp+=`M${(79-74*Math.cos(k*Math.PI/10)).toFixed(1)} 15V122`;
+    sr+=`M${cx.toFixed(1)} 27v9M${cx.toFixed(1)} 45v9M${cx.toFixed(1)} 63v9`;
+    sq+=R(cx-2.5,96,5,5);
+    sl+=`M${(cx-1.3).toFixed(1)} 109h2.6`;
+  }
+  const PZ={
+    sobremesa:{box:[-48,962,303],cotas:[[45,'45'],[76,'76'],[303,'303']],p:[
+      ['f',rr(-48,298,1010,6,3),'cubierta'],['f',fustes,'postes'],['c',postes,'postes'],
+      ['c','M835 76H92','mesa'],['c','M92 76C58 76 52 45 18 45H0M6 45V0','curvo'],
+      ['f',bancos,'bancos'],['t',patas,'bancos'],
+      ['f',R(790,0,45,76),'tacho'],['f',R(840,0,60,90),'tacho'],['v',planta(852,90),'tacho']]},
+    picada:{box:[-6,575,155],cotas:[[41.5,'41,5'],[110,'110']],p:[
+      ['f',R(488.5,2,45,105),'tacho'],['t','M497 80h28','tacho'],
+      ['f',R(534.6,0,40,110),'maceta'],['v',planta(544,110),'maceta'],
+      ['f',R(15.7,38.8,103.6,2.7),'banco'],
+      ['c','M0 0C0 28 6 41.5 15 41.5H120C142 41.5 151 110 170 110M-6 0H14','cinta'],
+      ['f',R(170,107,363.5,3),'barra']]},
+    cafecito:{box:[-8,188,92],cotas:[[72,'72'],[92,'92']],p:[
+      ['f',R(5,62,170,10),'apoyo'],['f',R(5,84,170,8),'apoyo'],
+      ['t','M8 66H172M8 69H172','madera'],
+      ['f',R(0,0,5,92)+R(175,0,5,92),'laterales'],
+      ['c','M-8 0H13M167 0H188','anclajes']]},
+    comodin:{box:[-26,26,60],cotas:[[60,'60']],p:[
+      ['c','M-20.85 0L14 57','largueros'],['c','M20.85 0L-14 57','tabla'],
+      ['c','M-26 0H-16M16 0H26','pie'],['f',rr(-17.5,57,35,3,1.5),'asiento']]},
+    sanguchito:{box:[0,158,282],cotas:[[125,'125']],p:[
+      ['t','M79 125V243','arbol'],['v',planta(65,233),'arbol'],
+      ['f',rr(0,15,158,110,5),'cuerpo'],['c','M2 122H156M34 15V4L23 0M124 15V4L135 0','base'],
+      ['t',sp+sr,'puerta'],['f',sq,'qr'],['t',sl,'cerradura']]}
+  };
+  const tr=(x0,G,s)=>`translate(${x0} ${G}) scale(${s} ${-s})`;
+  const dibujo=(n,{x0=0,G=0,s=1}={})=>`<g class="kp" transform="${tr(x0,G,s)}">`+PZ[n].p.map(([c,d,pt])=>`<path class="${c}" data-p="${pt}" d="${d}"/>`).join('')+'</g>';
+  function svg(n,{cotas=false,fs=24,label=''}={}){
+    const [a,b,h]=PZ[n].box, pad=Math.max(24,(b-a)*.06), cs=cotas?PZ[n].cotas:[];
+    const x0=a-pad, w=(b-a)+pad*2+cs.length*fs*3.2, top=-(h+pad);
+    let o=`<svg viewBox="${x0.toFixed(1)} ${top.toFixed(1)} ${w.toFixed(1)} ${(h+pad*1.5).toFixed(1)}" role="img" aria-label="${label||'Esquema en vista'}"><path class="kp-piso" d="M${x0} 0H${x0+w}"/>`+dibujo(n);
+    cs.forEach(([y,t],k)=>{ const cx=b+pad*.6+k*fs*3.2;
+      o+=`<g class="cota"><path d="M${cx} 0V${-y}M${cx-fs*.3} 0H${cx+fs*.3}M${cx-fs*.3} ${-y}H${cx+fs*.3}"/><text x="${cx+fs*.45}" y="${-y+fs*.95}" font-size="${fs}">${t}</text></g>`; });
+    return o+'</svg>';
+  }
+  function fachadas(G){
+    const B=[[0,400,880,'vid'],[400,440,1000,'per'],[840,560,760,'vid'],[1400,380,920,'per'],[1780,640,1040,'vid'],[2420,580,860,'per']];
+    const tonos=['#141416','#17171A','#121214'];
+    let o='<rect width="3000" height="1000" fill="#0B0B0C"/>';
+    B.forEach(([x,w,h,tipo],i)=>{
+      const top=G-h;
+      o+=`<rect class="fa" x="${x}" y="${top}" width="${w}" height="${h}" fill="${tonos[i%3]}"/>`;
+      o+=`<path class="fl" d="M${x} ${G-430}H${x+w}M${x} ${G-450}H${x+w}"/>`;
+      const n=Math.max(2,Math.round(w/150)), cw=w/n;
+      for(let yb=G-510; yb-200>top+30; yb-=300){ for(let c=0;c<n;c++) o+=`<rect class="fl" x="${(x+c*cw+cw*.28).toFixed(1)}" y="${yb-200}" width="${(cw*.44).toFixed(1)}" height="200" fill="#0F0F11"/>`; }
+      const px=x+30, pw=w-60;
+      o+=`<rect class="fl" x="${px}" y="${G-390}" width="${pw}" height="390" fill="${tipo==='per'?'#151518':'#19191C'}"/>`;
+      let d='';
+      if(tipo==='per'){ for(let y=G-376;y<G;y+=14) d+=`M${px} ${y}H${px+pw}`; }
+      else { const m=Math.max(2,Math.round(pw/140)); for(let k=1;k<m;k++) d+=`M${(px+k*pw/m).toFixed(1)} ${G-390}V${G}`; d+=`M${px} ${G-300}H${px+pw}`; }
+      o+=`<path class="fl fino" d="${d}"/>`;
+    });
+    o+=`<rect x="0" y="${G}" width="3000" height="${1000-G}" fill="#18181B"/><path class="fl" d="M0 ${G}H3000"/>`;
+    o+=`<g><path class="fl" d="M2760 ${G+44}H2960M2760 ${G+36}V${G+52}M2860 ${G+38}V${G+50}M2960 ${G+36}V${G+52}"/><text x="2760" y="${G+30}" font-size="20">0</text><text x="2852" y="${G+30}" font-size="20">1</text><text x="2944" y="${G+30}" font-size="20">2 m</text></g>`;
+    return o;
+  }
+  const solado=G=>`<rect x="100" y="${G+14}" width="2600" height="12" rx="6" fill="${ACC}"/>`;
+  return {PZ,dibujo,svg,fachadas,solado};
+})();
+
+/* ---------- los seis ejes: mismo formato, mismo peso (datos de las fichas técnicas) ---------- */
+const EJES=[
+  {id:'sobremesa',nom:'Sobremesa',sub:'Mesa compartida con bancos y cubierta',lema:'Donde comen dos, comen tres.',
+   meta:[['Pausa','Prolongada y grupal'],['Para quién','Solo o con compañeros · 9 a 10 personas'],['Material','Chapa 4 mm · madera 35 mm · tubo Ø48'],['Terminación','Celeste · madera con aceite'],['Montaje','Taller: piezas soldadas por separado. Obra: encastres y tornillería, sin soldar.']],
+   desc:['Mesa larga con bancos y cubierta para almorzar y quedarse en la pausa del mediodía, solo o con compañeros de trabajo, sin depender de un local.',
+         'Es la pieza de pausa prolongada y grupal de Kova. En su extremo, un módulo curvo enlaza la mesa con el banco. El Comodín permite sumar un asiento en el lado libre de la mesa.'],
+   datos:[['10,10 × 2,60 m','cubierta en planta'],['3,03 m','altura total'],['76 cm','altura de la mesa'],['45 cm','altura de los bancos']],
+   cuerpo:[['45 cm','Altura de asiento estándar: los pies apoyan completos en el piso.'],['76 cm','Mesa a altura de comer. Quedan 31 cm entre asiento y mesa.'],['60 cm','Profundidad de la mesa recta para apoyar comida, vasos y bandejas.'],['2,98 m','Libres bajo la cubierta: sombra sin sensación de techo bajo.']],
+   partes:[['cubierta','Cubierta','Plancha elíptica de 10,1 × 2,6 m en 3 bandejas de chapa plegada, con LED cálido perimetral.'],
+           ['postes','Postes y capiteles','3 tubos Ø100 mm con capitel en Y de chapa; placa bajo el solado.'],
+           ['mesa','Mesa','2 tramos de chapa, tapa de 31 mm a 76 cm, apoyada en collarines de los postes.'],
+           ['curvo','Módulo curvo','Tapa curva y rampa de chapa plegada en S, calada a láser. Une mesa y banco.'],
+           ['bancos','Bancos','Listones de madera dura 70 × 35 sobre marco de chapa; patas de tubo curvado. Largos de 270, 180 y 120 cm.'],
+           ['tacho','Tacho y maceta','Tacho de chapa calada con boca ovalada y cesto. Maceta de 40 × 60 × 90 cm.']],
+   uso:[['Llegás con la comida','Lo que compraste cerca, sin tener que consumir en un local.'],['Te sentás bajo la cubierta','En el banco que te sirve, bajo la cubierta durante la pausa.'],['Se suma uno más','Retirá un Comodín y sumate en el lado libre de la mesa.']],
+   reg:[['Terminación celeste y madera','img/color_sobremesa.jpg'],['Transición de mesa a banco','img/sobremesa_detalle_curva.jpg'],['Listones y patas de los bancos','img/sobremesa_detalle_banco.jpg'],['Encuentro de postes y cubierta','img/sobremesa_detalle_cubierta.jpg'],['Tacho y maceta','img/sobremesa_detalle_maceta.jpg'],['Despiece general','img/sobremesa_despiece.jpg'],['Ficha 1/2 · pieza','img/ficha_sobremesa_1.jpg'],['Ficha 2/2 · explotada','img/ficha_sobremesa_2.jpg']],
+   con:['comodin','picada','app']},
+  {id:'picada',nom:'Picada',sub:'Barra para comer al paso con banco integrado',lema:'Más bueno que el pan.',
+   meta:[['Pausa','Corta · comer de pie o sentarse un rato'],['Material','Chapa de acero y listones de madera'],['Terminación','Bordó · madera con aceite'],['Montaje','Módulos de chapa unidos con encastres y tornillería']],
+   desc:['Una barra para comer de pie durante la pausa del mediodía. La cinta de chapa baja en curva hasta el banco de madera y reúne ambas formas de usar la pieza.',
+         'El extremo de la barra integra una abertura para los residuos y una maceta. El vano inferior deja libre el acercamiento a la barra.'],
+   datos:[['5,75 m','largo del cuerpo'],['1,10 m','altura de barra'],['60 cm','profundidad de barra'],['41,5 cm','altura del banco']],
+   cuerpo:[['41,5 cm','Banco bajo para sentarse un rato antes de seguir.'],['110 cm','Superficie a altura de apoyo de pie.'],['60 cm','Profundidad de la barra, con acceso por ambos lados.']],
+   partes:[['cinta','Cinta de bajada','Dos laterales de chapa perfilada y superficies de chapa rolada unen la altura de barra con el banco.'],
+           ['banco','Banco','Siete listones de madera de 70 × 27 mm, al ras del marco.'],
+           ['barra','Barra','Cajón de chapa de 3 mm, de 60 cm de profundidad, con costillas interiores y una boca para los residuos.'],
+           ['tacho','Tacho','Cesto interior galvanizado y puerta frontal con cerradura para retirarlo.'],
+           ['maceta','Maceta','Chapa de 2 mm con drenaje. El cuerpo mide 40 × 50 cm en planta.']],
+   uso:[['Comés de pie','Apoyás la comida en cualquiera de los dos lados de la barra.'],['Te sentás un rato','El banco bajo acompaña la curva en el extremo.'],['Tirás los residuos','Usás la abertura de la barra antes de seguir el recorrido.']],
+   reg:[['Terminación bordó y madera','img/color_picada.jpg'],['Encuentro de chapa y listones','img/picada_detalle_curva.jpg'],['Barra y borde de apoyo','img/picada_detalle_barra.jpg'],['Tacho y maceta','img/picada_detalle_tacho.jpg'],['Despiece general','img/picada_despiece.jpg']],
+   con:['cafecito','sobremesa','sanguchito']},
+  {id:'cafecito',nom:'Cafecito',sub:'Apoyo isquiático de pausa breve',lema:'Tomalo con soda.',
+   meta:[['Pausa','Breve · de pie'],['Para quién','3 personas'],['Material','Chapa 3 mm · madera 20 mm'],['Terminación','Amarillo · madera con aceite'],['Montaje','Taller: 3 piezas soldadas. Obra: se arma con tornillería, sin soldar.']],
+   desc:['Apoyo para una pausa corta de pie: tomar un café, esperar a alguien, frenar unos minutos sin sentarse del todo. Es el café al paso, parado en la barra, llevado a la calle.',
+         'Completa el sistema con una pausa breve de apoyo. Su poca profundidad permite ubicarlo en veredas estrechas.'],
+   datos:[['180 cm','ancho total'],['32,4 cm','profundidad total'],['92 cm','altura total'],['72 cm','apoyo delantero nominal']],
+   cuerpo:[['72 cm','La cadera se apoya en el borde delantero y los pies quedan en el piso.'],['92 cm','El borde trasero sostiene la zona lumbar.'],['12°','De inclinación hacia adelante: el cuerpo descansa sin quedar sentado.'],['32,4 cm','La profundidad acotada permite disponer el apoyo junto a una fachada.']],
+   partes:[['apoyo','Apoyo','Chapa de acero de 3 mm rolada y plegada en bandeja, con nariz redondeada y borde lumbar.'],
+           ['madera','Madera','3 tablas de madera dura 63,5 × 20 mm al ras de la chapa.'],
+           ['laterales','Laterales','Cajón de 40 mm: dos placas de 3 mm y fleje perimetral. Desmontables, con 3 bulones por lado.'],
+           ['anclajes','Anclajes','Placa base 160 × 300 × 8 mm con 2 varillas M10 y resina química.']],
+   uso:[['Frenás','Un momento, sin buscar dónde sentarte.'],['Te apoyás','La cadera a 72 cm, la espalda a 92 cm, los pies en el piso.'],['Seguís','La pausa corta termina y la vereda queda libre.']],
+   reg:[['Chapa plegada y listones','img/cafecito_detalle_apoyo.jpg'],['Placa base y anclajes','img/cafecito_detalle_anclaje.jpg'],['Despiece','img/cafecito_despiece.jpg'],['Ficha 1/2 · pieza','img/ficha_cafecito_1.jpg'],['Ficha 2/2 · explotada','img/ficha_cafecito_2.jpg']],
+   con:['comodin','sobremesa','app']},
+  {id:'comodin',nom:'Comodín',sub:'Banquito plegable de préstamo',lema:'Arrimá una silla.',
+   meta:[['Pausa','El «uno más» del sistema'],['Para quién','1 persona · se lleva con una mano'],['Material','Madera dura · chapa 4 mm · inox'],['Terminación','Madera con aceite · chapa amarilla'],['Montaje','Se abre en dos giros, sin herramientas.']],
+   desc:['Asiento individual plegable que se presta en los lockers de Sanguchito. Se abre en dos giros sin herramientas y se guarda plegado en posición vertical.',
+         'Es el «uno más» de Kova: se desbloquea con la app, se lleva de la manija a Sobremesa o Cafecito y se devuelve en cualquier locker libre.'],
+   datos:[['60 cm','altura de asiento'],['Ø 35 cm','asiento'],['41,7 cm','fondo abierto'],['6,3 cm','espesor plegado']],
+   cuerpo:[['60 cm','Asiento de apoyo para una pausa corta: el muslo baja hacia la rodilla y los pies quedan planos.'],['Ø 35 cm','Lugar para una persona, sobre patas en X que no se cierran.'],['9,5 × 2,8 cm','Manija calada: entran cuatro dedos y se lleva con una mano.'],['100 × 35 × 6,3 cm','Plegado: se guarda parado en un locker de Sanguchito. Pesa aprox. 7 kg.']],
+   partes:[['asiento','Asiento','Madera dura Ø342 × 20 mm con aro de planchuela y manija calada.'],
+           ['largueros','Largueros','Madera 30 × 20 dentro de una «C» de chapa de 4 mm.'],
+           ['tabla','Tabla pivotante','Madera 142 × 20 en su «C» de chapa. Gira alrededor de un eje con buje de nylon.'],
+           ['pie','Pie','Travesaño de madera con zapata de chapa.']],
+   uso:[['Elegís un locker','Con LED verde en la app; la cerradura se libera.'],['Lo sacás','Parado, tirando de la manija del asiento.'],['Lo llevás','De la manija, inclinado junto al cuerpo, hasta Sobremesa o Cafecito.'],['Girás la tabla','Con el marco apoyado, girá la tabla hacia la posición abierta.'],['Bajás el asiento','Bajalo hasta que apoye en el tope.'],['Listo','Y al irte, lo devolvés plegado en cualquier locker libre.']],
+   reg:[['Madera y chapa amarilla','img/color_comodin.jpg'],['Manija calada','img/comodin_detalle_manija.jpg'],['Pivote y buje','img/comodin_detalle_pivote.jpg'],['Despiece','img/comodin_despiece.jpg'],['Ficha previa · pieza','img/ficha_comodin_1.jpg'],['Ficha previa · explotada y uso','img/ficha_comodin_2.jpg']],
+   con:['picada','sanguchito','sobremesa']},
+  {id:'sanguchito',nom:'Sanguchito',sub:'Estación de préstamo · 20 lockers alrededor de una maceta',lema:'',
+   meta:[['Función','Préstamo y devolución del Comodín'],['Acceso','Puertas en todo el perímetro'],['Material','Chapa plegada pintada · placas enlozadas'],['Terminación','Bordó'],['Accionamiento','Cerradura y luz interior de 12 V']],
+   desc:['Sanguchito reúne 20 compartimentos individuales en un cuerpo ovalado que rodea la maceta. Cada locker guarda un Comodín plegado en posición vertical. La distribución perimetral permite acercarse desde distintos lados.',
+         'Durante la pausa, retirás un Comodín para sentarte en Sobremesa o Cafecito. Cuando terminás, lo plegás y lo devolvés a un compartimento libre.'],
+   datos:[['20','lockers individuales'],['157 cm','ancho del cuerpo'],['134 cm','profundidad del cuerpo'],['125 cm','altura de la cubierta']],
+   cuerpo:[['105 cm','QR de 8 × 8 cm: se escanea de pie o desde una silla de ruedas.'],['116 cm','LED verde: indica que hay un Comodín disponible.'],['15 cm','El cuerpo despega del piso sobre seis patas en Y.'],['20','Compartimentos en todo el perímetro: se accede desde cualquier lado.']],
+   partes:[['cuerpo','Cuerpo','Bandeja de chapa de 3 mm con drenaje, fondo curvo y separadores que forman los compartimentos.'],['puerta','Puertas','Doble chapa calada de 2 mm con bisagra piano de acero inoxidable. El calado superior hace de manija.'],['qr','QR, numeración y LED','La placa identifica cada locker. El LED verde indica que hay un Comodín disponible.'],['cerradura','Cerradura y luz interior','La cerradura electromecánica libera la puerta al escanear con la app. Una tira LED ilumina el interior al abrir.'],['base','Apoyos','Seis patas en Y elevan el cuerpo 15 cm.']],
+   uso:[['Identificá y escaneá','Buscá el LED verde y escaneá el QR del locker desde la app.'],['Abrí el locker','Una vez liberada la cerradura, tirá del calado superior para abrir la puerta.'],['Retirá el Comodín','Sacalo plegado por la manija y cerrá la puerta. Abrilo donde te quieras sentar.'],['Devolvelo plegado','Abrí un compartimento libre desde la app, deslizalo de pie hacia el interior y cerrá la puerta.']],
+   reg:[['Terminación bordó','img/color_sanguchito.jpg'],['Detalle de los apoyos','img/sanguchito_detalle_base.jpg'],['Despiece parcial','img/sanguchito_despiece.jpg']],
+   con:['comodin','picada','app']},
+  {id:'app',nom:'App',sub:'La capa digital del sistema',lema:'Pedís, armás, devolvés.',
+   meta:[['Pausa','Reconocer y elegir dónde estar'],['Para quién','Quien busca dónde quedarse'],['Alcance','4 pantallas · QR · sin cuentas ni pagos'],['Terminación','Identidad Kova · por aplicar'],['Estado','Prototipo de prueba · por terminar']],
+   desc:['Muestra qué hay libre cerca, reserva un locker y lo abre con el QR de la puerta. El LED verde de cada pieza confirma lo que dice la pantalla.',
+         'Es simple, como las apps de movilidad compartida: cuatro pantallas y nada más. Cuentas, pagos y notificaciones quedan fuera de alcance.'],
+   datos:[['4','pantallas'],['1','QR por locker'],['0','cuentas'],['0','pagos']],
+   cuerpo:[['1 vista','Para ver qué piezas y qué Comodín están libres cerca.'],['QR','En cada puerta: se escanea y se abre.'],['LED','Verde en la pieza: confirma lo que muestra la app.'],['0','Cuentas, pagos o notificaciones: fuera de alcance.']],
+   partes:[['p0','Cerca tuyo','Mapa de los puntos Kova y de los Comodín disponibles.'],
+           ['p1','Reservar','Elección de un locker libre.'],
+           ['p2','Desbloquear','Escaneo del QR en la puerta del locker.'],
+           ['p3','En uso · devolver','Tiempo de uso, pasos para devolver y locker libre más cerca.']],
+   uso:[['Mirás qué hay','Qué piezas y qué Comodín están libres cerca.'],['Abrís el locker','Con el QR de la puerta.'],['Devolvés','Y el lugar se libera para otra persona.']],
+   reg:[['Pantallas','img/app_pantallas.jpg'],['Escaneo y uso','img/uso_app.jpg'],['Prototipo navegable','por terminar'],['Identidad en la app','por aplicar']],
+   con:['comodin','sanguchito']}
+];
+const NUM=i=>String(i+1).padStart(2,'0')+' / '+String(EJES.length).padStart(2,'0');
+const COL=id=>`var(--c-${id})`;
+const visual=(e,mini)=> e.id==='app'
+  ? (mini ? `<img class="appmini" src="img/app_pantallas.jpg" alt="" loading="lazy"><img class="rd" src="img/app_pantallas.jpg" alt="" loading="lazy">`
+          : `<div class="appfig" id="appFig"><img src="img/app_pantallas.jpg" alt="Las cuatro pantallas de la app: Cerca tuyo, Reservar, Desbloquear y En uso o devolver."><i class="pant" data-p="p0" style="left:6.3%"></i><i class="pant" data-p="p1" style="left:29.1%"></i><i class="pant" data-p="p2" style="left:51.9%"></i><i class="pant" data-p="p3" style="left:74.7%"></i></div>`)
+  : e.id==='sanguchito' ? (mini
+      ? '<img class="sang-mini" src="img/color_sanguchito.jpg" alt="Sanguchito alrededor de la maceta"><img class="rd" src="img/render_sanguchito.jpg" alt="" loading="lazy">'
+      : '<img class="sang-main" src="img/sanguchito_02_locker_abierto.jpg" alt="Puerta abierta y Comodín guardado de pie">')
+  : KV.svg(e.id,{cotas:!mini,fs:mini?10:16,label:`Esquema en vista de ${e.nom}`})+(mini?`<img class="rd" src="img/render_${e.id}.jpg" alt="" loading="lazy">`:'');
+
+/* índice del sistema */
+$('#ejesLista').innerHTML=EJES.map((e,i)=>`<a class="ej aparece" href="#${e.id}" data-cursor="entrar" style="--c:${COL(e.id)}">
+  <span class="num">${NUM(i)}<i></i></span>
+  <div class="mini">${visual(e,true)}</div>
+  <div><h3>${e.nom}</h3><p class="fr">${e.sub}</p></div>
+  <p class="es">${e.meta[0][1]}</p>
+  <span class="entrar">Entrar al eje<span>→</span></span></a>`).join('');
+observar($('#ejesLista'));
+{
+  const l=$('#ejesLista'), paso=()=>l.firstElementChild.getBoundingClientRect().width+12;
+  $('#ePrev').addEventListener('click',()=>l.scrollBy({left:-paso(),behavior:RM?'auto':'smooth'}));
+  $('#eNext').addEventListener('click',()=>l.scrollBy({left:paso(),behavior:RM?'auto':'smooth'}));
+}
+ejIdx.innerHTML=EJES.map((e,i)=>`<a href="#${e.id}" data-id="${e.id}"><i></i>${String(i+1).padStart(2,'0')}<span>${e.nom}</span></a>`).join('');
+
+/* página de un eje */
+function ajustarCotas(svg){
+  if(!svg || !svg.viewBox || !svg.querySelector('.cota')) return;
+  const vb=svg.viewBox.baseVal, cw=svg.clientWidth, ch=svg.clientHeight; if(!cw||!ch) return;
+  const k=1/Math.min(cw/vb.width, ch/vb.height);
+  svg.querySelectorAll('.cota text').forEach(t=>t.setAttribute('font-size',(12.5*k).toFixed(2)));
+}
+let roCotas=null;
+const img=v=>v.startsWith('img/');
+const SANG_PASOS=['sanguchito_01_qr_led','sanguchito_02_locker_abierto','sanguchito_03_retiro','sanguchito_04_devolucion'];
+const SANG_VISTAS=[
+  ['sanguchito_frente','Frente'],['sanguchito_dorso','Cara opuesta'],
+  ['sanguchito_lateral_izquierdo','Lateral izquierdo'],['sanguchito_lateral_derecho','Lateral derecho'],
+  ['sanguchito_superior','Vista superior']
+];
+function sangImg(file,label){
+  const src='img/'+file+'.jpg';
+  return `<button class="sang-zoom" type="button" data-lb="${src}" data-t="${label}" aria-label="Ampliar: ${label}"><img src="${src}" alt="${label}" loading="lazy"></button>`;
+}
+const CAFE_VISTAS=[
+ ['cafecito_frente','Frente'],['cafecito_dorso','Dorso'],
+ ['cafecito_lateral_izquierdo','Lateral izquierdo'],['cafecito_lateral_derecho','Lateral derecho'],
+ ['cafecito_superior','Vista superior']
+];
+const COMODIN_VISTAS=[
+ ['comodin_frente','Frente'],['comodin_dorso','Dorso'],
+ ['comodin_lateral_izquierdo','Lateral izquierdo'],['comodin_lateral_derecho','Lateral derecho'],
+ ['comodin_superior','Vista superior'],['comodin_perfil_plegado','Perfil plegado']
+];
+const COMODIN_PASOS=[
+ ['comodin_plegado_vertical','Plegado','Llevalo por la manija calada.'],
+ ['comodin_apertura','Tabla abierta','Girá la tabla mientras el asiento sigue levantado.'],
+ ['render_comodin','Asiento abajo','Bajá el asiento hasta el tope.']
+];
+const SOBREMESA_VISTAS=[
+ ['sobremesa_frente','Frente'],['sobremesa_dorso','Dorso'],
+ ['sobremesa_lateral_curva','Lateral del módulo curvo'],['sobremesa_lateral_maceta','Lateral de la maceta'],
+ ['sobremesa_superior','Cubierta en planta'],['sobremesa_distribucion','Planta bajo la cubierta']
+];
+const PICADA_VISTAS=[
+ ['picada_frente','Frente'],['picada_dorso','Dorso'],
+ ['picada_lateral_banco','Lateral del banco'],['picada_lateral_maceta','Lateral de la maceta'],
+ ['picada_superior','Vista superior']
+];
+function pintarEje(e){
+  const i=EJES.indexOf(e), n=EJES.length, prev=EJES[(i+n-1)%n], next=EJES[(i+1)%n];
+  vista.style.setProperty('--pc',COL(e.id));
+  vista.innerHTML=`
+  <div class="eje-top"><a class="volver" href="#sistema" data-cursor="volver">← Sistema Kova</a><span class="mono">${NUM(i)}</span></div>
+  <div class="eje-hero">
+    <div><span class="tag"><i></i>${e.meta[0][1]}</span><h1>${e.nom}</h1><p class="fr">${e.sub}</p>${e.lema?`<p class="lema">«${e.lema}»</p>`:''}</div>
+    <dl class="meta">${e.meta.map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>
+  </div>
+  <figure class="eje-render aparece">${e.id==='app'?`<img src="img/app_pantallas.jpg" alt="Pantallas de la app de Kova">`:`<img src="img/render_${e.id}.jpg" alt="Render de ${e.nom}">`}<figcaption class="pie">${e.id==='app'?'Propuesta de interfaz':'Render · ficha técnica 2026'}</figcaption></figure>
+  ${e.id==='sanguchito'?`
+  <section class="eje-reg sang-escena"><h2>Sanguchito en la peatonal</h2><div class="sang-vistas">
+    <figure>${sangImg('sanguchito_en_uso','Escaneo del QR en la peatonal')}<figcaption>Escaneo del QR · visualización de uso propuesto</figcaption></figure>
+    <figure>${sangImg('sanguchito_retiro_contexto','Retiro del Comodín en la peatonal')}<figcaption>Retiro del Comodín · visualización de uso propuesto</figcaption></figure>
+  </div></section>
+  `: ''}
+  ${e.id==='cafecito'?`
+    <section class="eje-reg sang-escena"><h2>Una pausa de pie</h2>
+      <figure>${sangImg('cafecito_en_uso','Cafecito junto a la fachada con dos figuras de referencia')}<figcaption>Simulación en Blender · modelo en metros · figuras de 1,70 m y 1,78 m</figcaption></figure>
+    </section>
+  `:''}
+  ${e.id==='comodin'?`
+    <section class="eje-reg sang-escena"><h2>Sumá un asiento</h2>
+      <figure>${sangImg('comodin_en_uso','Figura sentada en Comodín con los pies en la vereda')}<figcaption>Simulación en Blender · asiento a 60 cm del piso · figura de referencia a escala</figcaption></figure>
+    </section>
+  `:''}
+  ${e.id==='sobremesa'?`
+    <section class="eje-reg sang-escena"><h2>Almorzar y quedarse</h2>
+      <figure>${sangImg('sobremesa_en_uso','Sobremesa en uso durante la pausa del mediodía')}<figcaption>Simulación en Blender · bancos a 45 cm y mesa a 76 cm del piso</figcaption></figure>
+      <figure>${sangImg('sobremesa_en_uso_detalle','Una persona se suma a la mesa usando Comodín')}<figcaption>Un Comodín suma un asiento del lado libre. Ambas piezas están modeladas en metros.</figcaption></figure>
+    </section>
+  `:''}
+  ${e.id==='picada'?`
+    <section class="eje-reg sang-escena"><h2>Una pausa al paso</h2>
+      <figure>${sangImg('picada_en_uso','Picada con personas de pie en la barra y una persona en el banco')}<figcaption>Simulación en Blender · barra de 1,10 m y banco de 41,5 cm</figcaption></figure>
+      <figure>${sangImg('picada_en_uso_detalle','Uso de la barra desde ambos lados')}<figcaption>Dos lados para apoyar la comida. Las figuras esquemáticas están a escala.</figcaption></figure>
+    </section>
+  `:''}
+  <section class="eje-fig">
+    <div class="lienzo" id="lienzo">${visual(e,false)}<span class="pie">${e.id==='app'?'Las cuatro pantallas':e.id==='sanguchito'?'Vista del locker abierto':'Vista frontal · esquema según ficha · cotas en cm'}</span></div>
+    <div class="partes"><p class="mono">Partes · tocá para ver</p>${e.partes.map(([k,t,d])=>`<button type="button" data-k="${k}" aria-expanded="false"><b>${t}</b><span>${d}</span></button>`).join('')}</div>
+  </section>
+  <section class="eje-desc"><h2 class="aparece">Qué es</h2><div class="txt aparece">${e.desc.map(p=>`<p>${p}</p>`).join('')}</div></section>
+  <section class="eje-datos">${e.datos.map(([b,s])=>`<div class="aparece"><b${b.length>8?' class="largo"':''}>${b}</b><span>${s}</span></div>`).join('')}</section>
+  <section class="eje-uso"><h2 class="aparece">${e.id==='app'?'Relación con quien la usa':'Relación con el cuerpo'}</h2></section>
+  <div class="cuerpo-l">${e.cuerpo.map(([b,p])=>`<div class="aparece"><b>${b}</b><p>${p}</p></div>`).join('')}</div>
+  <section class="eje-uso"><h2 class="aparece">Cómo se usa</h2><div class="usos ${e.id==='sanguchito'?'sang-usos':''}">${e.uso.map(([t,d],k)=>`<div class="aparece"><b>${String(k+1).padStart(2,'0')}</b><h3>${t}</h3>${e.id==='sanguchito'?sangImg(SANG_PASOS[k],t):''}<p>${d}</p></div>`).join('')}</div></section>
+  ${e.id==='sanguchito'?`
+  <section class="eje-reg"><h2>Vistas de la pieza</h2><div class="sang-vistas">
+    ${SANG_VISTAS.map(([f,t])=>`<figure>${sangImg(f,t)}<figcaption>${t}</figcaption></figure>`).join('')}
+  </div></section>`:''}
+  ${e.id==='cafecito'?`
+    <section class="eje-reg"><h2>Postura de apoyo</h2><div class="sang-vistas">
+      <figure>${sangImg('cafecito_relacion_corporal','Vista lateral de la postura de apoyo')}<figcaption>Vista lateral · pies sobre la vereda y apoyo a la altura de la cadera</figcaption></figure>
+      <div><p>Acercate de espaldas al borde delantero, apoyá parcialmente la cadera y mantené ambos pies en el piso. La bandeja inclinada sostiene la postura durante una pausa breve.</p><p>Las figuras muestran la relación de tamaño. El encuadre lateral es ortográfico.</p></div>
+    </div></section>
+    <section class="eje-reg"><h2>Vistas de la pieza</h2><div class="sang-vistas">
+      ${CAFE_VISTAS.map(([f,t])=>`<figure>${sangImg(f,t)}<figcaption>${t} · vista ortográfica</figcaption></figure>`).join('')}
+    </div></section>
+  `:''}
+  ${e.id==='comodin'?`
+    <section class="eje-reg"><h2>Apertura en dos giros</h2><div class="sang-vistas">
+    ${COMODIN_PASOS.map(([f,t,d])=>`<figure>${sangImg(f,t)}<figcaption><strong>${t}</strong> · ${d}</figcaption></figure>`).join('')}
+    </div></section>
+    <section class="eje-reg"><h2>Vistas de la pieza</h2><div class="sang-vistas">
+    ${COMODIN_VISTAS.map(([f,t])=>`<figure>${sangImg(f,t)}<figcaption>${t} · vista ortográfica</figcaption></figure>`).join('')}
+    </div></section>
+  `:''}
+  ${e.id==='sobremesa'?`
+    <section class="eje-reg"><h2>Vistas de la pieza</h2><div class="sang-vistas">
+    ${SOBREMESA_VISTAS.map(([f,t])=>`<figure>${sangImg(f,t)}<figcaption>${t} · vista ortográfica</figcaption></figure>`).join('')}
+    </div></section>
+  `:''}
+  ${e.id==='picada'?`
+    <section class="eje-reg"><h2>Vistas de la pieza</h2><div class="sang-vistas">
+    ${PICADA_VISTAS.map(([f,t])=>`<figure>${sangImg(f,t)}<figcaption>${t} · vista ortográfica</figcaption></figure>`).join('')}
+    </div></section>
+  `:''}
+  <section class="eje-reg"><h2 class="aparece">${['sanguchito','cafecito','comodin','sobremesa','picada'].includes(e.id)?'Terminación y componentes':'Registro'}</h2><div class="registro">${e.reg.map(([t,v])=>`<figure class="aparece">${img(v)?`<div class="r" role="button" tabindex="0" data-lb="${v}" data-t="${e.nom} · ${t}" data-cursor="ver"><img src="${v}" alt="${t} de ${e.nom}" loading="lazy"></div>`:`<div class="r vacio">${v}</div>`}<figcaption><span>${t}</span><span class="mono">${img(v)?'ver':'pendiente'}</span></figcaption></figure>`).join('')}</div></section>
+  <section class="eje-con"><span class="mono">Funciona con</span>${e.con.map(id=>{const o=EJES.find(x=>x.id===id);return `<a href="#${id}"><i style="background:${COL(id)}"></i>${o.nom}</a>`}).join('')}</section>
+  <nav class="eje-nav" aria-label="Otros ejes"><a href="#${prev.id}"><span>← Anterior</span><b>${prev.nom}</b></a><a href="#${next.id}"><span>Siguiente →</span><b>${next.nom}</b></a></nav>`;
+  const fig=e.id==='app' ? $('#appFig') : vista.querySelector('#lienzo>svg');
+  const botones=[...vista.querySelectorAll('.partes button')];
+  const marcar=(k,fijo)=>{
+    if(fijo!==false) botones.forEach(b=>{ const on=b.dataset.k===k; b.classList.toggle('on',on); b.setAttribute('aria-expanded',on); });
+    if(e.id==='sanguchito'){
+      const photo=vista.querySelector('.sang-main');
+      const details={cuerpo:'color_sanguchito',puerta:'sanguchito_02_locker_abierto',qr:'sanguchito_01_qr_led',cerradura:'sanguchito_02_locker_abierto',base:'sanguchito_detalle_base'};
+      if(photo){
+        photo.src='img/'+(details[k]||'sanguchito_02_locker_abierto')+'.jpg';
+        photo.alt=e.partes.find(([key])=>key===k)?.[1]||'Puerta abierta y Comodín guardado de pie';
+        photo.nextElementSibling.textContent=e.partes.find(([key])=>key===k)?.[1]||'Vista del locker abierto';
+      }
+    }
+    if(!fig) return;
+    if(k) fig.setAttribute('data-on',k); else fig.removeAttribute('data-on');
+    fig.querySelectorAll('[data-p]').forEach(p=>p.classList.toggle('hl',p.dataset.p===k));
+  };
+  const fijado=()=>botones.find(x=>x.classList.contains('on'));
+  botones.forEach(b=>{
+    b.addEventListener('click',()=>marcar(b.classList.contains('on')?null:b.dataset.k));
+    b.addEventListener('mouseenter',()=>{ if(!fijado()) marcar(b.dataset.k,false); });
+    b.addEventListener('mouseleave',()=>{ if(!fijado()) marcar(null,false); });
+  });
+  if(roCotas) roCotas.disconnect();
+  if(fig && fig.tagName.toLowerCase()==='svg'){ roCotas=new ResizeObserver(()=>ajustarCotas(fig)); roCotas.observe(fig); }
+  ejIdx.querySelectorAll('a').forEach(a=>a.classList.toggle('act',a.dataset.id===e.id));
+  observar(vista);
+}
+
+/* visor de fichas */
+const lb=$('#lb'), lbI=$('#lbI');
+function abrirLb(src,t){ lbI.src=src; lbI.alt=t; $('#lbT').textContent=t; lb.classList.add('ver'); $('#lbX').focus(); }
+function cerrarLb(){ lb.classList.remove('ver'); }
+vista.addEventListener('click',e=>{ const r=e.target.closest('[data-lb]'); if(r) abrirLb(r.dataset.lb,r.dataset.t); });
+vista.addEventListener('keydown',e=>{ const r=e.target.closest('[data-lb]'); if(r&&(e.key==='Enter'||e.key===' ')){ e.preventDefault(); abrirLb(r.dataset.lb,r.dataset.t); } });
+$('#lbX').addEventListener('click',cerrarLb);
+lb.addEventListener('click',e=>{ if(e.target===lb||e.target.classList.contains('lb-in')) cerrarLb(); });
+
+/* ---------- rutas: #sobremesa, #picada, … ---------- */
+function ruta(){
+  const h=decodeURIComponent(location.hash.slice(1));
+  const e=EJES.find(x=>x.id===h);
+  cerrarLb();
+  if(e){
+    const venia=!vista.hidden;
+    pintarEje(e); home.hidden=true; vista.hidden=false; cerrar.hidden=false; ejIdx.hidden=false;
+    document.title=`${e.nom} · Kova`; window.scrollTo(0,0);
+    if(!RM){ vista.classList.remove('entra'); void vista.offsetWidth; vista.classList.add('entra'); }
+  } else {
+    const estaba=home.hidden;
+    vista.hidden=true; cerrar.hidden=true; ejIdx.hidden=true; home.hidden=false; document.title='Kova · Lavalle al mediodía';
+    if(estaba){ requestAnimationFrame(()=>{ fit(); const t=h&&document.getElementById(h); if(t) t.scrollIntoView({behavior:'auto'}); frame(); }); }
+  }
+  navFrame();
+}
+addEventListener('hashchange',ruta);
+addEventListener('keydown',e=>{
+  if(e.key==='Escape'){ if(lb.classList.contains('ver')) cerrarLb(); else if(!vista.hidden) location.hash='sistema'; }
+  if(vista.hidden||lb.classList.contains('ver')||e.target.matches('input,textarea')) return;
+  const i=EJES.findIndex(x=>'#'+x.id===location.hash), n=EJES.length;
+  if(i<0) return;
+  if(e.key==='ArrowRight') location.hash=EJES[(i+1)%n].id;
+  if(e.key==='ArrowLeft') location.hash=EJES[(i+n-1)%n].id;
+});
+
+/* ---------- portada: puntos que forman Kova (la tipografía nace de una grilla de círculos) ----------
+   La palabra siempre queda legible: el cursor sólo la convierte en puntos dentro de una lupa. */
+const hero=$('#inicio'), heroLg=$('#heroLg'), crisp=heroLg.querySelector('svg'), dotsC=$('#dots'), dctx=dotsC.getContext('2d');
+const HERO={ok:false,t0:performance.now(),px:-999,py:-999,dentro:false,mr:0,W:0,H:0};
+const ST=5.2;
+let puntos=[];
+function prepararPortada(){
+  const VX=-4,VY=-4,VW=372.62,VH=100.07, S=3;
+  const cnv=document.createElement('canvas'); cnv.width=Math.ceil(VW*S); cnv.height=Math.ceil(VH*S);
+  const c=cnv.getContext('2d'); if(!c||!dctx) return;
+  c.setTransform(S,0,0,S,-VX*S,-VY*S); c.fillStyle='#000';
+  crisp.querySelectorAll('path,polygon').forEach(p=>{
+    let d=p.getAttribute('d'); if(!d) d='M'+p.getAttribute('points').trim().replace(/\s+/g,' ')+'Z';
+    try{ c.fill(new Path2D(d)); }catch(err){}
+  });
+  let data; try{ data=c.getImageData(0,0,cnv.width,cnv.height).data; }catch(err){ return; }
+  for(let y=VY+ST/2, row=0; y<VY+VH; y+=ST*.87, row++){
+    for(let x=VX+(row%2?ST/2:0); x<VX+VW; x+=ST){
+      const ix=Math.round((x-VX)*S), iy=Math.round((y-VY)*S);
+      if(ix<0||iy<0||ix>=cnv.width||iy>=cnv.height) continue;
+      if(data[(iy*cnv.width+ix)*4+3]>128) puntos.push({ux:x+4,uy:y+4,sx:.04+Math.random()*.92,sy:.06+Math.random()*.88,d:((x-VX)/VW)*.6+Math.random()*.2});
+    }
+  }
+  HERO.ok=puntos.length>50;
+}
+function portadaFrame(now){
+  if(!HERO.ok||home.hidden) return;
+  const hr=hero.getBoundingClientRect(); if(hr.bottom<0) return;
+  const W=hr.width, H=hr.height;
+  if(W!==HERO.W||H!==HERO.H){ HERO.W=W; HERO.H=H; dotsC.width=Math.round(W*dpr); dotsC.height=Math.round(H*dpr); }
+  const lr=crisp.getBoundingClientRect(), k=lr.width/372.62, ox=lr.left-hr.left, oy=lr.top-hr.top;
+  const T=(now-HERO.t0)/1000;
+  const listo=T>2.3;
+  crisp.style.opacity=clamp((T-1.4)/.8,0,1).toFixed(3);
+  heroLg.classList.toggle('nitido',listo);
+  const objetivo=(HERO.dentro&&listo)?Math.max(110,Math.min(W,H)*.17):0;
+  HERO.mr=lerp(HERO.mr,objetivo,.16); if(HERO.mr<.5) HERO.mr=0;
+  crisp.style.setProperty('--mr',HERO.mr.toFixed(1)+'px');
+  crisp.style.setProperty('--mx',(HERO.px-ox).toFixed(1)+'px');
+  crisp.style.setProperty('--my',(HERO.py-oy).toFixed(1)+'px');
+  dctx.setTransform(dpr,0,0,dpr,0,0); dctx.clearRect(0,0,W,H);
+  const intro=T<2.2?1:clamp(1-(T-2.2)/.5,0,1);
+  if(intro<=0&&HERO.mr<=0) return;
+  const r0=k*ST*.44, R=HERO.mr;
+  dctx.fillStyle='#E9E6DF';
+  for(const p of puntos){
+    const q=ease(clamp((T-.15-p.d)/1.1,0,1));
+    const tx=ox+p.ux*k, ty=oy+p.uy*k;
+    let x=lerp(p.sx*W,tx,q), y=lerp(p.sy*H,ty,q), r=r0*(.45+.55*q), a=intro;
+    if(R>0){
+      const dx=tx-HERO.px, dy=ty-HERO.py, d=Math.hypot(dx,dy);
+      if(d<R){ const f=1-d/R, s=f*f*(3-2*f);
+        r=r0*(1+.85*s); x=tx+(d?dx/d:0)*s*r0*1.4; y=ty+(d?dy/d:0)*s*r0*1.4;
+        a=Math.max(a,clamp((1-d/R)*2.2,0,1)); }
+    }
+    if(a<=.01) continue;
+    dctx.globalAlpha=a; dctx.beginPath(); dctx.arc(x,y,r,0,6.2832); dctx.fill();
+  }
+  dctx.globalAlpha=1;
+}
+if(RM){ heroLg.classList.add('nitido'); crisp.style.opacity=1; }
+else {
+  prepararPortada();
+  if(!HERO.ok){ heroLg.classList.add('nitido'); crisp.style.opacity=1; }
+  hero.addEventListener('pointermove',e=>{ if(e.pointerType!=='mouse') return; const r=hero.getBoundingClientRect(); HERO.px=e.clientX-r.left; HERO.py=e.clientY-r.top; HERO.dentro=true; });
+  hero.addEventListener('pointerleave',()=>{ HERO.dentro=false; });
+}
+
+/* ---------- manifiesto: las palabras se encienden al bajar ---------- */
+const manT=$('#manT');
+{
+  const txt=manT.textContent.trim(); manT.setAttribute('aria-label',txt);
+  const acentos=new Set(['quedarse.','frenar.','Kova']);
+  manT.innerHTML=txt.split(/\s+/).map(w=>`<span class="w${acentos.has(w)?' r':''}" aria-hidden="true">${w}</span>`).join(' ');
+}
+const manW=[...manT.querySelectorAll('.w')], man=$('#manifiesto');
+function manFrame(){
+  if(home.hidden) return;
+  const r=man.getBoundingClientRect(); if(r.bottom<0||r.top>innerHeight) return;
+  const p=RM?1:clamp(-r.top/Math.max(1,r.height-innerHeight)*1.15,0,1), k=p*manW.length;
+  manW.forEach((w,i)=>w.classList.toggle('on',i<k));
+}
+
+/* ---------- cifras que cuentan ---------- */
+{
+  const nf=new Intl.NumberFormat('es-AR');
+  const io2=new IntersectionObserver(es=>es.forEach(e=>{ if(!e.isIntersecting) return; io2.unobserve(e.target);
+    const b=e.target, to=+b.dataset.to, pre=b.dataset.pre||'', suf=b.dataset.suf||'';
+    if(RM) return; const t0=performance.now();
+    const f=()=>{ const k=clamp((performance.now()-t0)/1300,0,1), v=Math.round(to*(1-(1-k)**3)); b.textContent=pre+nf.format(v)+suf; if(k<1) requestAnimationFrame(f); };
+    f(); }),{threshold:.6});
+  $$('.cifra b[data-to]').forEach(b=>io2.observe(b));
+}
+
+/* ---------- hoy: el trámite y la foto que se abre ---------- */
+const tram=[...$('#tramite').querySelectorAll('span')], exp=$('#expande'), marco=exp.querySelector('.marco');
+function hoyFrame(){
+  if(home.hidden) return;
+  const r=$('#tramite').getBoundingClientRect();
+  const p=RM?1:clamp((innerHeight*.85-r.top)/(innerHeight*.5),0,1);
+  tram.forEach((s,i)=>s.classList.toggle('on',p*tram.length>i));
+  if(!RM){ const e=exp.getBoundingClientRect(); const q=clamp((innerHeight-e.top)/(innerHeight*.9),0,1);
+    marco.style.clipPath=`inset(0 ${(14*(1-q)).toFixed(2)}% round ${(6*(1-q)).toFixed(1)}px)`; }
+}
+
+/* ---------- encuesta: 36 personas ---------- */
+{
+  const g=$('#gente36'), num=$('#encNum'), txt=$('#encTxt'), tabs=$$('.tabs button');
+  const P='<svg viewBox="0 0 20 34"><circle cx="10" cy="6" r="5.4" fill="currentColor"/><path d="M2.5 33.5V20a7.5 7.5 0 0 1 15 0v13.5z" fill="currentColor"/></svg>';
+  g.innerHTML=P.repeat(36)+'<div class="ley"><span><i style="background:var(--acc)"></i>sí</span><span><i style="background:#2E2E33"></i>el resto</span><span>1 figura = 1 persona</span></div>';
+  const figs=[...g.querySelectorAll('svg')]; let cur=0, timer=null;
+  function mostrar(b){
+    tabs.forEach(t=>t.setAttribute('aria-selected',t===b));
+    const n=+b.dataset.n, p=+b.dataset.p; txt.textContent=b.dataset.t;
+    figs.forEach((f,i)=>{ f.style.setProperty('--d',RM?'0s':(i*0.02)+'s'); f.classList.toggle('si',i<n); });
+    clearInterval(timer); const desde=cur, t0=performance.now();
+    if(RM){ cur=p; num.textContent=p+'%'; return; }
+    timer=setInterval(()=>{ const k=clamp((performance.now()-t0)/900,0,1); cur=Math.round(lerp(desde,p,1-(1-k)**3)); num.textContent=cur+'%'; if(k>=1) clearInterval(timer); },30);
+  }
+  tabs.forEach(b=>b.addEventListener('click',()=>mostrar(b)));
+  const io3=new IntersectionObserver(es=>{ if(es[0].isIntersecting){ mostrar(tabs[0]); io3.disconnect(); } },{threshold:.4});
+  io3.observe(g);
+}
+
+/* ---------- registros de campo ---------- */
+{
+  const c=$('#campo'), figs=[...c.querySelectorAll('figure')];
+  const tactil=matchMedia('(hover:none)').matches;
+  let down=false,x0=0,s0=0,movido=false;
+  figs.forEach(f=>{
+    f.addEventListener('pointerenter',e=>{ if(e.pointerType==='mouse') f.classList.add('on'); });
+    f.addEventListener('pointerleave',e=>{ if(e.pointerType==='mouse') f.classList.remove('on'); });
+    f.addEventListener('focus',()=>f.classList.add('on')); f.addEventListener('blur',()=>f.classList.remove('on'));
+    f.addEventListener('click',()=>{ if(movido) return; if(tactil) f.classList.toggle('on'); });
+  });
+  if(tactil){ const io4=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('on',e.intersectionRatio>.8)),{root:c,threshold:[.8]}); figs.forEach(f=>io4.observe(f)); }
+  c.addEventListener('pointerdown',e=>{ if(e.pointerType!=='mouse') return; down=true; movido=false; x0=e.clientX; s0=c.scrollLeft; });
+  addEventListener('pointermove',e=>{ if(!down) return; const dx=e.clientX-x0; if(Math.abs(dx)>4){ movido=true; c.classList.add('arrastrando'); } c.scrollLeft=s0-dx; });
+  addEventListener('pointerup',()=>{ if(!down) return; down=false; c.classList.remove('arrastrando'); setTimeout(()=>movido=false,50); });
+  const paso=()=>figs[0].getBoundingClientRect().width+16;
+  $('#cPrev').addEventListener('click',()=>c.scrollBy({left:-paso(),behavior:RM?'auto':'smooth'}));
+  $('#cNext').addEventListener('click',()=>c.scrollBy({left:paso(),behavior:RM?'auto':'smooth'}));
+  c.addEventListener('keydown',e=>{ if(e.key==='ArrowRight'){e.preventDefault();c.scrollBy({left:paso()});} if(e.key==='ArrowLeft'){e.preventDefault();c.scrollBy({left:-paso()});} });
+}
+
+/* ---------- contexto: el plano se acerca con el scroll ---------- */
+const sec=$('#contexto'), mapa=$('#mapa'), dts=[...sec.querySelectorAll('.dt')], dps=[...sec.querySelectorAll('.dpasos i')], tramo=$('#tramo'), tlbl=$('#tramoLbl');
+const VB=[[490,510,1060],[470,450,560],[460,440,300]];
+let dLast=-1;
+function dondeFrame(){
+  if(home.hidden) return;
+  const r=sec.getBoundingClientRect(); if(r.bottom<0||r.top>innerHeight) return;
+  const p=RM?1:clamp(-r.top/Math.max(1,r.height-innerHeight),0,1);
+  const box=mapa.getBoundingClientRect(); if(!box.width) return;
+  VB[0][2]=Math.max(1060,1100*box.width/Math.max(1,box.height));
+  const f=p*2.2, i=Math.min(1,Math.floor(f)), t=clamp(f-i,0,1), e=t<.5?2*t*t:1-(-2*t+2)**2/2;
+  const a=VB[i], b=VB[i+1], cx=lerp(a[0],b[0],e), cy=lerp(a[1],b[1],e), w=lerp(a[2],b[2],e), h=w*box.height/box.width;
+  mapa.setAttribute('viewBox',`${(cx-w/2).toFixed(1)} ${(cy-h/2).toFixed(1)} ${w.toFixed(1)} ${h.toFixed(1)}`);
+  const k=p<.3?0:p<.7?1:2;
+  if(k!==dLast){ dLast=k; dts.forEach(d=>d.classList.toggle('on',+d.dataset.k===k)); dps.forEach((d,j)=>d.classList.toggle('on',j<=k)); }
+  mapa.classList.toggle('cerca',w<700);
+  const q=clamp((p-.72)/.18,0,1); tramo.style.strokeDashoffset=1-q; tlbl.setAttribute('opacity',q>.6?1:0);
+}
+
+/* ---------- la cuadra: corte-vista de Lavalle (unidades: cm) ---------- */
+const SW=3000, SH=1000, GE=940;
+const scene=$('#scene'), stage=$('#stage'), cv=$('#gente'), ctx=cv.getContext('2d');
+const POS={cafecito:120,picada:420,comodin:[1110,1165],sobremesa:1300,sanguchito:2430};
+$('#escenaSvg').innerHTML=KV.fachadas(GE);
+$('#solado').innerHTML=KV.solado(GE);
+$('#pzCafecito').innerHTML=KV.dibujo('cafecito',{x0:POS.cafecito,G:GE});
+$('#pzPicada').innerHTML=KV.dibujo('picada',{x0:POS.picada,G:GE});
+$('#pzSobremesa').innerHTML=KV.dibujo('sobremesa',{x0:POS.sobremesa,G:GE});
+$('#pzComodin').innerHTML=POS.comodin.map(x=>KV.dibujo('comodin',{x0:x,G:GE})).join('');
+$('#pzSanguchito').innerHTML=KV.dibujo('sanguchito',{x0:POS.sanguchito,G:GE});
+[['#pzCafecito','cafecito'],['#pzPicada','picada'],['#pzSobremesa','sobremesa'],['#pzComodin','comodin'],['#pzSanguchito','sanguchito']].forEach(([id,n])=>$(id).style.setProperty('--kl',COL(n)));
+let sc=1;
+function fit(){
+  const w=scene.clientWidth, h=scene.clientHeight; if(!w||!h) return;
+  sc=Math.max(w/SW,h/SH);
+  const sw=SW*sc, sh=SH*sc, fx=w<700?.3:.48;
+  Object.assign(stage.style,{width:sw+'px',height:sh+'px',left:clamp(w/2-sw*fx,w-sw,0)+'px',top:(h-sh)+'px'});
+  cv.width=sw*dpr; cv.height=sh*dpr;
+}
+new ResizeObserver(fit).observe(scene);
+const LUZ=[[7,[60,100,170],.22],[9,[120,150,200],.10],[11.5,[255,244,200],.03],[13.5,[254,226,120],.07],[16.5,[250,190,170],.10],[18,[160,60,60],.16],[19.5,[10,10,30],.42],[20,[0,0,15],.5]];
+function luzAt(h){ for(let i=0;i<LUZ.length-1;i++){ const a=LUZ[i],b=LUZ[i+1]; if(h<=b[0]){ const t=clamp((h-a[0])/(b[0]-a[0]),0,1); return [a[1].map((v,k)=>Math.round(lerp(v,b[1][k],t))), lerp(a[2],b[2],t)]; } } return [LUZ.at(-1)[1],LUZ.at(-1)[2]]; }
+const gauss=(h,m,s)=>Math.exp(-((h-m)**2)/(2*s*s));
+const rnd=(i,k)=>{ let x=Math.sin(i*127.1+k*311.7)*43758.5453; return x-Math.floor(x); };
+const BORDES=[[150,'apoyado'],[520,'agachado'],[900,'come'],[950,'pie'],[1500,'come'],[2000,'agachado'],[2450,'apoyado'],[2800,'pie']];
+const LUGARES=[[160,'apoyado'],[210,'apoyado'],[260,'apoyado'],[455,'sentado'],[505,'sentado'],[660,'come'],[730,'come'],[800,'come'],[870,'come'],[1110,'apoyado'],[1165,'apoyado'],[1450,'sentado'],[1530,'sentado'],[1610,'sentado'],[1760,'sentado'],[1840,'sentado'],[1980,'sentado'],[2040,'sentado'],[2500,'pie']];
+const H0=170, N=36, gente=[];
+for(let i=0;i<N;i++) gente.push({cx:rnd(i,1)*SW,k:lerp(.92,1.06,rnd(i,2)),v:lerp(.8,1.25,rnd(i,3)),ph:rnd(i,7)*6.3,a:0});
+function sil(c,x,y,H,pose,ph,t,dir){
+  c.lineWidth=H*.09; c.beginPath();
+  const line=(a,b,e,d)=>{ c.moveTo(a,b); c.lineTo(e,d); };
+  const head=(hx,hy)=>{ c.moveTo(hx+H*.025,hy); c.arc(hx,hy,H*.025,0,7); };
+  if(pose==='camina'){
+    const a=Math.sin(ph)*.42, bob=-Math.abs(Math.cos(ph))*H*.018;
+    const hx=x, hy=y-H*.5+bob, sx=x+dir*H*.015, sy=y-H*.8+bob;
+    line(hx,hy, x+Math.sin(a)*H*.47, y); line(hx,hy, x-Math.sin(a)*H*.47, y);
+    line(sx,sy, sx-Math.sin(a)*H*.33, sy+Math.cos(a)*H*.33); line(sx,sy, sx+Math.sin(a)*H*.33, sy+Math.cos(a)*H*.33);
+    line(sx,sy,hx,hy); head(sx+dir*H*.01, y-H*.93+bob);
+  } else if(pose==='sentado'){
+    const hx=x, hy=y-H*.27, kx=x+dir*H*.25;
+    line(hx,hy,kx,hy); line(kx,hy,kx+dir*H*.03,y); line(hx,hy,hx-dir*H*.02,hy-H*.32);
+    const sx=hx-dir*H*.02, sy=hy-H*.3, m=Math.max(0,Math.sin(t*.0016+ph))*.9;
+    line(sx,sy, sx+dir*H*(.12+.06*m), sy+H*(.2-.22*m)); line(sx,sy,sx+dir*H*.16,sy+H*.2);
+    head(sx+dir*H*.01, hy-H*.44);
+  } else if(pose==='agachado'){
+    const hx=x, hy=y-H*.2, kx=x+dir*H*.16;
+    line(hx,hy,kx,y-H*.34); line(kx,y-H*.34,kx+dir*H*.02,y); line(hx,hy,hx+dir*H*.08,hy-H*.33);
+    line(hx+dir*H*.08,hy-H*.33,kx+dir*H*.06,y-H*.3); head(hx+dir*H*.12, hy-H*.45);
+  } else {
+    const lean=pose==='apoyado'?-.13*dir:0, sw=Math.sin(t*.0011+ph)*H*.006;
+    const P=(dx,dy)=>[x+dx*Math.cos(lean)-dy*Math.sin(lean)+sw*(-dy/H), y+dx*Math.sin(lean)+dy*Math.cos(lean)];
+    const [h1x,h1y]=P(0,-H*.5), [s1x,s1y]=P(0,-H*.8);
+    line(h1x,h1y,...P(-H*.06,0)); line(h1x,h1y,...P(H*.06,0)); line(s1x,s1y,h1x,h1y);
+    line(s1x,s1y,...P(-H*.05,-H*.47));
+    if(pose==='come'){ const m=(Math.sin(t*.0018+ph)+1)/2; line(s1x,s1y,...P(dir*H*.14,-H*(.62+.14*m))); line(...P(dir*H*.14,-H*(.62+.14*m)),...P(dir*H*.05,-H*(.78+.1*m))); }
+    else line(s1x,s1y,...P(H*.05,-H*.47));
+    head(...P(0,-H*.93));
+  }
+  c.stroke();
+}
+const state={h:8,recova:false};
+let tPrev=0;
+function draw(t){
+  const {h,recova}=state, dt=Math.min(50,t-tPrev||16)/1000; tPrev=t;
+  if(home.hidden||!cv.width) return;
+  const r=scene.getBoundingClientRect(); if(r.bottom<0||r.top>innerHeight) return;
+  ctx.setTransform(sc*dpr,0,0,sc*dpr,0,0); ctx.clearRect(0,0,SW,SH);
+  ctx.lineCap='round'; ctx.lineJoin='round';
+  const flujo=clamp(.16+gauss(h,9,.9)*.84+gauss(h,13.2,1.4)*.45+gauss(h,18.5,.7)*.8,0,1);
+  const pausa=(h>=11.5&&h<=15.5)?gauss(h,13.3,1.1):0;
+  const slots=recova?LUGARES:BORDES, quedan=Math.round(pausa*(recova?LUGARES.length:5));
+  const derecha=h<11?.85:h>16?.15:.5;
+  const pasan=[], quedados=[];
+  for(let i=0;i<N;i++){
+    const p=gente[i], queda=i<quedan, activo=queda||rnd(i,4)<flujo;
+    let pose='camina', dir, H=H0*p.k;
+    if(queda){
+      H=H0; const [tx,ps]=slots[i%slots.length], dx=tx-p.cx, d=Math.abs(dx);
+      if(RM||d<3){ p.cx=tx; pose=ps; dir=(i%2?1:-1); }
+      else { const step=Math.min(d,p.v*160*dt); p.cx+=Math.sign(dx)*step; p.ph+=step/(H*.3); dir=dx>0?1:-1; }
+    } else {
+      dir=rnd(i,5)<derecha?1:-1;
+      const sp=p.v*130*(h<11||h>16?1.15:.85);
+      if(!RM){ p.cx+=dir*sp*dt; p.ph+=sp*dt/(H*.3); }
+      if(p.cx>SW+80) p.cx-=SW+160; if(p.cx<-80) p.cx+=SW+160;
+    }
+    p.a=RM?(activo?1:0):lerp(p.a,activo?1:0,.06);
+    if(p.a<.02) continue;
+    (queda?quedados:pasan).push([p,pose,dir,H]);
+  }
+  for(const [p,pose,dir,H] of pasan){ ctx.globalAlpha=p.a*.38; ctx.strokeStyle='#E9E6DF'; sil(ctx,p.cx,GE,H,pose,p.ph,RM?0:t,dir); }
+  for(const [p,pose,dir,H] of quedados){ ctx.globalAlpha=p.a*.95; ctx.strokeStyle=ACC; sil(ctx,p.cx,GE,H,pose,p.ph,RM?0:t,dir); }
+  ctx.globalAlpha=1;
+}
+const PASOS={
+  ll:['08:00 — 10:00 · llegada','La calle es un pasillo.','Todos van hacia la oficina. Nadie se detiene: Lavalle se cruza, no se usa.'],
+  pa:['12:00 — 15:00 · pausa, hoy','Salir a comer es buscar dónde.','Se compra para llevar y se busca dónde frenar: una persiana, el borde de un local, una moto.'],
+  re:['12:00 — 15:00 · pausa, con Kova','La misma cuadra, otra pausa.','Cafecito contra la fachada, Picada para comer de pie, Sobremesa para quedarse, Comodín para sumarse y Sanguchito donde no hay locales. La gente sigue pasando.'],
+  ta:['15:00 — 18:00 · tarde','La pausa se termina.','La vereda se vacía de a poco. Lo fijo queda; lo móvil vuelve a guardarse.'],
+  sa:['18:00 — 19:00 · salida','Todos vuelven a pasar.','Los Comodín ya están en sus lockers. La cubierta de Sobremesa se ilumina y la calle vuelve a ser paso.'],
+  sh:['18:00 — 19:00 · salida','Todos vuelven a pasar.','La calle se vacía hacia el subte y las paradas. Nadie se quedó.']
+};
+const pasoKey=(h,rec)=>h<11?'ll':h<=15.5?(rec?'re':'pa'):h<17.5?'ta':(rec?'sa':'sh');
+let lastKey='';
+function setPaso(k){ if(k===lastKey) return; lastKey=k; const [a,b,c]=PASOS[k]; $('#pasoH').textContent=a; $('#pasoT').textContent=b; $('#pasoP').textContent=c; }
+const HMIN=7,HMAX=20, tira=$('#tira'), input=$('#hora'), marca=$('#marca');
+for(let h=HMIN;h<=HMAX;h++){ const s=document.createElement('span'); s.textContent=String(h).padStart(2,'0')+':00'; tira.appendChild(s); }
+const pct=h=>(h-HMIN)/(HMAX-HMIN)*100;
+[['#fLl',8,10],['#fPa',12,15],['#fSa',18,19]].forEach(([id,a,b])=>Object.assign($(id).style,{left:pct(a)+'%',width:(pct(b)-pct(a))+'%'}));
+function paintClock(h){
+  const paso=innerWidth<700?104:150; tira.style.setProperty('--paso',paso+'px');
+  tira.style.transform=`translateX(${-(h-HMIN)*paso-paso/2}px)`;
+  [...tira.children].forEach((s,i)=>s.classList.toggle('on',Math.round(h)===HMIN+i));
+  marca.style.left=pct(h)+'%'; input.value=h; input.setAttribute('aria-valuetext',fmt(h));
+  $$('.puntos button').forEach(b=>{ const c=+b.dataset.h; b.classList.toggle('on', c===8.5?h>=8&&h<=10 : c===13?h>=12&&h<=15 : h>=18&&h<=19); });
+}
+const lbl=$('#lbl'), sol=$('#solado'), luz=$('#luz'), piezas=['#pzCafecito','#pzPicada','#pzComodin','#pzSobremesa','#pzSanguchito'].map(s=>$(s));
+let shown=false, timers=[];
+function revelar(on){
+  if(on===shown) return; shown=on; timers.forEach(clearTimeout); timers=[];
+  lbl.classList.toggle('prop',on);
+  lbl.lastChild.textContent=on?'Corte-vista · Lavalle con Kova (propuesta)':'Corte-vista · Lavalle hoy';
+  $('#vHoy').setAttribute('aria-pressed',!on); $('#vRec').setAttribute('aria-pressed',on);
+  if(!on||RM){
+    stage.style.transform='none'; stage.classList.remove('silencio');
+    sol.style.transition=RM?'none':'clip-path .3s'; sol.style.clipPath=on?'inset(0 0 0 0)':'inset(0 100% 0 0)';
+    piezas.forEach(p=>{ p.style.transition='opacity .3s'; p.style.opacity=on?1:0; });
+    return;
+  }
+  stage.classList.add('silencio'); stage.style.transform='scale(1.05)';
+  timers.push(setTimeout(()=>{ sol.style.transition='clip-path 1s cubic-bezier(.6,0,.2,1)'; sol.style.clipPath='inset(0 0 0 0)'; },300));
+  piezas.forEach((p,i)=>timers.push(setTimeout(()=>{ p.style.transition='opacity .5s'; p.style.opacity=1; p.animate([{transform:'translateY(2%)'},{transform:'none'}],{duration:500,easing:'cubic-bezier(.2,.8,.2,1)'}); },700+i*260)));
+  timers.push(setTimeout(()=>{ stage.classList.remove('silencio'); stage.style.transform='scale(1.02)'; },2200));
+}
+let manual=null;
+$('#vHoy').addEventListener('click',()=>{ manual=false; update(); });
+$('#vRec').addEventListener('click',()=>{ manual=true; if(state.h<12||state.h>15) setHour(13); update(); });
+const dia=$('#cuadra');
+const progreso=()=>{ const r=dia.getBoundingClientRect(); return clamp(-r.top/Math.max(1,r.height-innerHeight),0,1); };
+const KEYS=[[0,8],[.14,9.5],[.3,12.6],[.36,13],[.5,13],[.62,14.2],[.8,17],[.95,18.6],[1,19]];
+function horaDe(p){ for(let i=0;i<KEYS.length-1;i++){ const a=KEYS[i],b=KEYS[i+1]; if(p<=b[0]) return lerp(a[1],b[1],(p-a[0])/(b[0]-a[0]||1)); } return 19; }
+let lastP=0, userHour=false;
+function setHour(h){ state.h=clamp(h,HMIN,HMAX); userHour=true; update(); }
+function update(){
+  const p=progreso();
+  if(!userHour) state.h=horaDe(p);
+  state.recova = manual!==null ? manual : p>=.45;
+  revelar(state.recova);
+  const [c,a]=luzAt(state.h), tint=$('#tint');
+  tint.style.background=`rgb(${c})`; tint.style.opacity=a;
+  luz.style.opacity=state.recova&&state.h>17?clamp((state.h-17)/1.2,0,1):0;
+  setPaso(pasoKey(state.h,state.recova));
+  paintClock(state.h);
+}
+input.addEventListener('input',()=>setHour(+input.value));
+$$('.puntos button').forEach(b=>b.addEventListener('click',()=>setHour(+b.dataset.h)));
+
+/* ---------- piloto: el cruce ---------- */
+{
+  const pin=$('#pinFlorida'), foto=$('#fotoFlorida');
+  const tog=()=>{ const on=!foto.classList.contains('ver'); foto.classList.toggle('ver',on); pin.setAttribute('aria-pressed',on); };
+  pin.addEventListener('click',tog);
+  pin.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); tog(); } });
+}
+
+/* ---------- header: sección actual y progreso ---------- */
+const navA=$$('#nav a'), secs=navA.map(a=>$(a.getAttribute('href')));
+function navFrame(){
+  if(home.hidden){ navA.forEach(a=>a.classList.toggle('act',a.getAttribute('href')==='#sistema')); $('#prog').style.width=(scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)*100)+'%'; return; }
+  let k=-1; secs.forEach((s,i)=>{ if(s&&s.getBoundingClientRect().top<=innerHeight*.4) k=i; });
+  navA.forEach((a,i)=>a.classList.toggle('act',i===k));
+  $('#prog').style.width=(scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)*100)+'%';
+}
+
+/* ---------- cursor: cambia según la sección ---------- */
+const CUR={on:false,x:-200,y:-200,rx:-200,ry:-200,m:''};
+const cur=$('#cur'), ring=$('#curR'), curL=$('#curL');
+if(matchMedia('(pointer:fine)').matches && !RM){
+  const ROT={entrar:'Entrar',arrastrar:'Arrastrá',foto:'Florida · 14:34',volver:'Volver',ver:'Ver ficha',bajar:'↓',mapa:''};
+  addEventListener('pointermove',e=>{
+    if(e.pointerType!=='mouse') return;
+    if(!CUR.on){ CUR.on=true; document.documentElement.classList.add('cc'); CUR.rx=e.clientX; CUR.ry=e.clientY; }
+    CUR.x=e.clientX; CUR.y=e.clientY;
+    const el=e.target.closest?e.target.closest('[data-cursor],a,button,[role=button],input'):null;
+    let m=''; if(el) m=el.dataset.cursor || (el.matches('input')?'hora':'link');
+    if(m==='hora' && !el.closest('#scene')) m='link';
+    if(m!==CUR.m){ CUR.m=m; ring.dataset.m=m; curL.textContent=m==='hora'?fmt(state.h):(ROT[m]||''); cur.classList.toggle('goo',m==='goo'); }
+  },{passive:true});
+  document.addEventListener('pointerleave',()=>{ document.documentElement.classList.remove('cc'); CUR.on=false; });
+}
+function cursorFrame(){
+  if(!CUR.on) return;
+  CUR.rx=lerp(CUR.rx,CUR.x,.2); CUR.ry=lerp(CUR.ry,CUR.y,.2);
+  cur.style.transform=`translate(${CUR.x}px,${CUR.y}px)`;
+  ring.style.transform=`translate(${CUR.rx.toFixed(1)}px,${CUR.ry.toFixed(1)}px)`;
+  if(CUR.m==='hora') curL.textContent=fmt(state.h);
+}
+
+/* ---------- un solo bucle ---------- */
+let pend=false;
+function frame(){ pend=false; manFrame(); hoyFrame(); dondeFrame(); navFrame();
+  if(!home.hidden){ const p=progreso(); if(Math.abs(p-lastP)>.004){ userHour=false; if((lastP<.45)!==(p<.45)) manual=null; } lastP=p; update(); } }
+addEventListener('scroll',()=>{ if(!pend){ pend=true; requestAnimationFrame(frame); } },{passive:true});
+addEventListener('resize',()=>{ frame(); });
+function loop(t){ t=t||0; draw(t); portadaFrame(t); cursorFrame(); requestAnimationFrame(loop); }
+
+requestAnimationFrame(loop);
+ruta(); frame();
+}
+
+</script>
+</body>
+</html>
